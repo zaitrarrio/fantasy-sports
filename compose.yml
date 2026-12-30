@@ -1,0 +1,10 @@
+services:
+  web:
+    image: node:24-alpine
+    working_dir: /app/web
+    command: sh -c "npm ci && npm run dev"
+    environment: { HOST: 0.0.0.0, PORT: 5173 }
+    volumes: ['./:/app', 'web_modules:/app/web/node_modules']
+    ports: ['${PORT:-5173}:5173']
+volumes:
+  web_modules:

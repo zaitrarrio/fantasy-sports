@@ -1,0 +1,495 @@
+{
+  "fixtureId": "rose-league-launch-01",
+  "seed": "rl-launch-117",
+  "fixture": {
+    "id": "rose-league-launch-01",
+    "sport": "soccer",
+    "home": {
+      "teamId": "storm-strikers",
+      "athletes": [
+        {
+          "id": "brenner",
+          "position": "GK",
+          "rating": 75
+        },
+        {
+          "id": "anker",
+          "position": "DF",
+          "rating": 82
+        },
+        {
+          "id": "mensah",
+          "position": "DF",
+          "rating": 76
+        },
+        {
+          "id": "linden",
+          "position": "MF",
+          "rating": 74
+        },
+        {
+          "id": "ibarra",
+          "position": "MF",
+          "rating": 82
+        },
+        {
+          "id": "okafor",
+          "position": "FWD",
+          "rating": 91
+        },
+        {
+          "id": "talvi",
+          "position": "FWD",
+          "rating": 77
+        }
+      ]
+    },
+    "away": {
+      "teamId": "rl-premier",
+      "athletes": [
+        {
+          "id": "kira-vance",
+          "position": "GK",
+          "rating": 84
+        },
+        {
+          "id": "kovac",
+          "position": "DF",
+          "rating": 73
+        },
+        {
+          "id": "harrow",
+          "position": "DF",
+          "rating": 81
+        },
+        {
+          "id": "tara-corvo",
+          "position": "FWD",
+          "rating": 86
+        },
+        {
+          "id": "renner",
+          "position": "MF",
+          "rating": 83
+        },
+        {
+          "id": "solis",
+          "position": "MF",
+          "rating": 75
+        },
+        {
+          "id": "halden",
+          "position": "FWD",
+          "rating": 76
+        }
+      ]
+    }
+  },
+  "result": {
+    "fixtureId": "rose-league-launch-01",
+    "sport": "soccer",
+    "seed": "rl-launch-117",
+    "home": {
+      "teamId": "storm-strikers",
+      "totalFp": 30,
+      "athletes": [
+        {
+          "athleteId": "anker",
+          "position": "DF",
+          "stats": {
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 2,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 1
+        },
+        {
+          "athleteId": "brenner",
+          "position": "GK",
+          "stats": {
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 2,
+            "saves": 1,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 1
+        },
+        {
+          "athleteId": "ibarra",
+          "position": "MF",
+          "stats": {
+            "minutes": 90,
+            "goals": 1,
+            "assists": 1,
+            "cleanSheet": 0,
+            "goalsConceded": 2,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 10
+        },
+        {
+          "athleteId": "linden",
+          "position": "MF",
+          "stats": {
+            "minutes": 90,
+            "goals": 0,
+            "assists": 1,
+            "cleanSheet": 0,
+            "goalsConceded": 2,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 5
+        },
+        {
+          "athleteId": "mensah",
+          "position": "DF",
+          "stats": {
+            "minutes": 75,
+            "goals": 0,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 2,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 1
+        },
+        {
+          "athleteId": "okafor",
+          "position": "FWD",
+          "stats": {
+            "minutes": 76,
+            "goals": 1,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 2,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 6
+        },
+        {
+          "athleteId": "talvi",
+          "position": "FWD",
+          "stats": {
+            "minutes": 90,
+            "goals": 1,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 2,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 6
+        }
+      ]
+    },
+    "away": {
+      "teamId": "rl-premier",
+      "totalFp": 24,
+      "athletes": [
+        {
+          "athleteId": "halden",
+          "position": "FWD",
+          "stats": {
+            "minutes": 90,
+            "goals": 1,
+            "assists": 1,
+            "cleanSheet": 0,
+            "goalsConceded": 3,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 9
+        },
+        {
+          "athleteId": "harrow",
+          "position": "DF",
+          "stats": {
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 3,
+            "saves": 0,
+            "yellowCards": 1,
+            "redCards": 0
+          },
+          "fp": 0
+        },
+        {
+          "athleteId": "kira-vance",
+          "position": "GK",
+          "stats": {
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 3,
+            "saves": 3,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 2
+        },
+        {
+          "athleteId": "kovac",
+          "position": "DF",
+          "stats": {
+            "minutes": 89,
+            "goals": 0,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 3,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 1
+        },
+        {
+          "athleteId": "renner",
+          "position": "MF",
+          "stats": {
+            "minutes": 90,
+            "goals": 0,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 3,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 2
+        },
+        {
+          "athleteId": "solis",
+          "position": "MF",
+          "stats": {
+            "minutes": 90,
+            "goals": 0,
+            "assists": 1,
+            "cleanSheet": 0,
+            "goalsConceded": 3,
+            "saves": 0,
+            "yellowCards": 0,
+            "redCards": 0
+          },
+          "fp": 5
+        },
+        {
+          "athleteId": "tara-corvo",
+          "position": "FWD",
+          "stats": {
+            "minutes": 90,
+            "goals": 1,
+            "assists": 0,
+            "cleanSheet": 0,
+            "goalsConceded": 3,
+            "saves": 0,
+            "yellowCards": 1,
+            "redCards": 0
+          },
+          "fp": 5
+        }
+      ]
+    },
+    "directorApplied": {
+      "home": [],
+      "away": []
+    }
+  },
+  "feed": {
+    "fixtureId": "rose-league-launch-01",
+    "seed": "rl-launch-117",
+    "sport": "soccer",
+    "homeScore": 3,
+    "awayScore": 2,
+    "events": [
+      {
+        "type": "kickoff",
+        "minute": 0,
+        "sequence": 0,
+        "teamId": null,
+        "fpDelta": {}
+      },
+      {
+        "type": "goal",
+        "minute": 8,
+        "sequence": 1,
+        "teamId": "rl-premier",
+        "athleteId": "halden",
+        "fpDelta": {
+          "halden": 4,
+          "solis": 3
+        },
+        "assisterId": "solis",
+        "opponentGkId": "brenner"
+      },
+      {
+        "type": "yellowCard",
+        "minute": 24,
+        "sequence": 2,
+        "teamId": "rl-premier",
+        "athleteId": "harrow",
+        "fpDelta": {
+          "harrow": -1
+        }
+      },
+      {
+        "type": "save",
+        "minute": 32,
+        "sequence": 3,
+        "teamId": "storm-strikers",
+        "athleteId": "brenner",
+        "fpDelta": {}
+      },
+      {
+        "type": "goal",
+        "minute": 33,
+        "sequence": 4,
+        "teamId": "storm-strikers",
+        "athleteId": "talvi",
+        "fpDelta": {
+          "talvi": 4
+        },
+        "opponentGkId": "kira-vance"
+      },
+      {
+        "type": "save",
+        "minute": 45,
+        "sequence": 5,
+        "teamId": "rl-premier",
+        "athleteId": "kira-vance",
+        "fpDelta": {},
+        "stoppage": 1
+      },
+      {
+        "type": "halftime",
+        "minute": 45,
+        "sequence": 6,
+        "teamId": null,
+        "fpDelta": {}
+      },
+      {
+        "type": "yellowCard",
+        "minute": 53,
+        "sequence": 7,
+        "teamId": "rl-premier",
+        "athleteId": "tara-corvo",
+        "fpDelta": {
+          "tara-corvo": -1
+        }
+      },
+      {
+        "type": "goal",
+        "minute": 56,
+        "sequence": 8,
+        "teamId": "rl-premier",
+        "athleteId": "tara-corvo",
+        "fpDelta": {
+          "tara-corvo": 4,
+          "halden": 3
+        },
+        "assisterId": "halden",
+        "opponentGkId": "brenner"
+      },
+      {
+        "type": "save",
+        "minute": 57,
+        "sequence": 9,
+        "teamId": "rl-premier",
+        "athleteId": "kira-vance",
+        "fpDelta": {}
+      },
+      {
+        "type": "save",
+        "minute": 67,
+        "sequence": 10,
+        "teamId": "rl-premier",
+        "athleteId": "kira-vance",
+        "fpDelta": {
+          "kira-vance": 1
+        }
+      },
+      {
+        "type": "goal",
+        "minute": 74,
+        "sequence": 11,
+        "teamId": "storm-strikers",
+        "athleteId": "ibarra",
+        "fpDelta": {
+          "ibarra": 5,
+          "linden": 3
+        },
+        "assisterId": "linden",
+        "opponentGkId": "kira-vance"
+      },
+      {
+        "type": "goal",
+        "minute": 88,
+        "sequence": 12,
+        "teamId": "storm-strikers",
+        "athleteId": "okafor",
+        "fpDelta": {
+          "okafor": 4,
+          "ibarra": 3
+        },
+        "assisterId": "ibarra",
+        "opponentGkId": "kira-vance"
+      },
+      {
+        "type": "fulltime",
+        "minute": 90,
+        "sequence": 13,
+        "teamId": null,
+        "fpDelta": {
+          "anker": -1,
+          "brenner": -1,
+          "mensah": -1,
+          "harrow": -1,
+          "kira-vance": -1,
+          "kovac": -1
+        }
+      }
+    ]
+  },
+  "selection": {
+    "criteria": {
+      "okaforGoalsAtLeast": 1,
+      "vanceSavesAtLeast": 2,
+      "scorelineOneOf": [
+        "2-1",
+        "1-2",
+        "3-2",
+        "2-3"
+      ],
+      "redCards": 0
+    },
+    "checks": {
+      "okaforGoals": 1,
+      "corvoGoals": 1,
+      "vanceSaves": 3,
+      "brennerSaves": 1,
+      "scoreline": "3-2",
+      "redCards": 0
+    }
+  }
+}

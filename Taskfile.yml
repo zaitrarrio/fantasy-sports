@@ -1,0 +1,49 @@
+version: '3'
+dotenv: ['.env']
+tasks:
+  setup:
+    desc: Create .env and install dependencies
+    cmds: ['cp -n .env.example .env || true', { task: install }]
+  install:
+    desc: Install dependencies
+    cmds: ['npm --prefix sim ci', 'npm --prefix web ci']
+  typecheck:
+    desc: Typecheck the app
+    cmds: ['npm --prefix web run typecheck']
+  test:
+    desc: Run sim and league tests
+    cmds: ['npm --prefix sim test', 'npm --prefix web test']
+  build:
+    desc: Typecheck and build to web/dist
+    cmds: ['npm --prefix web run build']
+  dev:
+    desc: Run the dev server
+    cmds: ['npm --prefix web run dev']
+  verify:
+    desc: Everything that must pass before a push
+    cmds: [{ task: test }, { task: build }]
+  realism:
+    desc: "Measure how real the match looks and update docs/realism.md (NOTE='what changed', SEED=name for new matches)"
+    vars: { NOTE: '{{.NOTE | default ""}}', SEED: '{{.SEED | default "bench"}}' }
+    cmds: ['python3 tools/realism/film.py', 'node tools/realism/bench.ts --seed "{{.SEED}}" --note "{{.NOTE}}"']
+  up:
+    desc: Run in Docker
+    cmds: ['docker compose up -d']
+  down:
+    desc: Stop Docker
+    cmds: ['docker compose down']
+  characters:
+    desc: Rebuild the player models (needs RIGS and PORTRAITS, see tools/characters)
+    requires: { vars: [RIGS, PORTRAITS] }
+    vars: { BODIES: brenner anker mensah linden ibarra okafor talvi kovac harrow tara-corvo renner solis halden rose }
+    env: { RIGS: '{{.RIGS}}', PORTRAITS: '{{.PORTRAITS}}' }
+    dir: tools/characters
+    cmds:
+      - mkdir -p "$RIGS/bake/raw"
+      - gcc -O3 -ffast-math -shared -fPIC ras.c -o ras.so -lm
+      - python3 bake.py
+      - python3 bake.py rose
+      - python3 raw.py {{.BODIES}}
+      - node pack.mjs {{.BODIES}}
+      - python3 clips.py
+      - cp "$RIGS"/bake/*.bin "$RIGS"/bake/*.webp ../../web/public/rigs/

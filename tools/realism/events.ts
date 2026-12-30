@@ -1,0 +1,8 @@
+// Every strike, save, tackle and change of clip in one match, as [{moment, who, times (screen clock), w, h, what}] for pictures.py strips.
+import { castOf, play, sceneFor, theatre, VIEWS, type Seen } from "./stage.ts"; const { reel } = await import("../../web/src/lib/highlights.ts");
+const [seed, week, index, name = "phone"] = process.argv.slice(2), view = VIEWS.find((v) => v.name === name)!, t = theatre(view), r = reel("soccer", seed, Number(week), Number(index)), c = castOf(r), out: any[] = [];
+for (const [moment, h] of r.moments.entries()) {
+  const sc = sceneFor(h, r, c); let clock = 0, was = new Map<number, Seen>(), seg = -1; const step = 1 / 60, put = (s: Seen, what: string, lead = 6) => { const px = Math.min(700, Math.max(60, s.need)); out.push({ moment, who: s.i, times: Array.from({ length: 12 }, (_, k) => Math.max(0, clock + (k - lead) * step)), w: Math.round(px * 2.2), h: Math.round(px * 2.6), what: `${moment + 1} ${h.kind}: ${what} at ${clock.toFixed(2)}s, ${s.speed.toFixed(1)} m/s` }); };
+  await play(t, sc, r, c, (now) => { const next = new Map(now.players.map((p) => [p.i, p])); if (now.seg === seg) for (const s of now.players) { const w = was.get(s.i); if (!w) continue; const L = ({ 1: 0.34, 5: 0.4, 14: 0.3, 2: 0.42, 3: 0.42, 18: 0.3, 19: 0.42 } as Record<number, number>)[s.anim]; if (L && w.since < L && s.since >= L) put(s, `${s.clip} contact`); else if (w.clip !== s.clip || w.flip !== s.flip) put(s, `${w.clip.split("/")[1]} → ${s.clip}${w.flip !== s.flip ? " mirrored" : ""}`); } was = next; seg = now.seg; clock += step; });
+}
+console.log(JSON.stringify(out.sort((a, b) => Number(b.what.includes("contact")) - Number(a.what.includes("contact")))));

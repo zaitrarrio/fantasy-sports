@@ -1,0 +1,17 @@
+{
+  "shot":   { "take": "shot-5", "first": 54, "mark": 70, "last": 104, "turn": -40 },
+  "shot2":  { "take": "shot-4", "first": 46, "mark": 60, "last": 94, "turn": -35 },
+  "pass":   { "take": "pass-2", "first": 0, "mark": 7, "last": 24, "turn": -35 },
+  "throw":  { "take": "qb_throw-1", "first": 40, "mark": 64, "last": 86, "turn": -60 },
+  "header": { "take": "header-5", "first": 58, "mark": 76, "last": 104, "turn": 20, "air": 0.24 },
+  "grab":   { "take": "catch_high-1", "first": 24, "mark": 50, "last": 110, "turn": 12 },
+  "gather": { "take": "keeper_catch-2", "first": 30, "mark": 46, "last": 118, "turn": 10 },
+  "slide":  { "take": "slide-2", "first": 20, "mark": 35, "last": 118, "turn": -57 },
+  "tackle": { "take": "tackle-2", "first": 24, "mark": 37, "last": 118, "turn": -42 },
+  "fall":   { "take": "tackle-1", "first": 42, "mark": 49, "last": 106, "turn": -50 },
+  "diveL":  { "take": "keeper_dive-1", "first": 18, "mark": 38, "last": 118, "turn": 38, "air": 0.16 },
+  "diveR":  { "take": "keeper_dive-1", "first": 18, "mark": 38, "last": 118, "turn": -38, "flip": true, "air": 0.16 },
+  "knees":  { "take": "knee_slide-1", "first": 38, "mark": 54, "last": 118, "turn": 0 },
+  "spike":  { "take": "spike-1", "first": 36, "mark": 58, "last": 118, "turn": 0 },
+  "block":  { "take": "block-1", "first": 54, "last": 108, "turn": 25, "loop": true }
+}

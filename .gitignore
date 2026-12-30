@@ -1,0 +1,9 @@
+.env
+node_modules/
+dist/
+.DS_Store
+*.so
+tools/motion/work/
+tools/motion/motion-lab/
+__pycache__/
+tools/realism/out/

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><base href="/"><title>One moment, frame by frame</title><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+// For tools/realism/pictures.py: draws any moment of any match at any size, only the frames that are asked for.
+import * as T from "three"; import { Theatre } from "/src/watch/theatre.js"; import { castOf, sceneFor, sceneLength } from "/src/watch/plays.ts"; import { reel } from "/src/lib/highlights.ts";
+let t = null, key = "", match = "", errs = []; const say = console.warn; console.warn = (...a) => { errs.push(a.map(String).join(" ").slice(0, 200)); say(...a); };
+const where = (s, clock) => { let c = clock; for (let i = 0; i < s.segs.length; i++) { const g = s.segs[i], len = (g.to - g.from) / g.rate; if (c < len || i === s.segs.length - 1) return { g, i, t: g.from + Math.min(c, len) * g.rate }; c -= len; } };
+/** `t` counts seconds of play as the bench reports them; `seg` picks the shot, or the last one showing that time. */
+window.shoot = async (j) => {
+  const k = [j.w, j.h, j.lite].join(), r = reel(j.sport ?? "soccer", j.seed, j.week, j.index), c = castOf(r), m = [j.seed, j.week, j.index].join(); errs = [];
+  if (k !== key) { t?.dispose(); const q = document.createElement("canvas"); document.querySelector("canvas").replaceWith(q); t = new Theatre(q, r.sport, j.lite, r.sport === "soccer"); await t.load(() => {}); t.size(j.w, j.h); key = k; match = ""; }
+  if (m !== match) { await t.cast(c, () => {}, r); t.setMatch(r, c); match = m; }
+  const sc = sceneFor(r.moments[j.moment], r, c), out = [], render = t.R.render.bind(t.R); t.begin(sc); const t0 = performance.now(); while (!t.loaded() && performance.now() - t0 < 60000) await new Promise((k) => setTimeout(k, 50)); await t.ready?.();
+  window.dbg = { t, sc }; const starts = sc.segs.map((_, i) => sc.segs.slice(0, i).reduce((x, g) => x + (g.to - g.from) / g.rate, 0)), clock = (at, cam) => { let i = sc.segs.findLastIndex((g) => at >= g.from - 1e-3 && at <= g.to + 1e-3 && (!cam || g.cam === cam)); if (i < 0) i = 0; return starts[i] + (at - sc.segs[i].from) / sc.segs[i].rate; };
+  const want = j.clock ? j.times : j.times.map((x) => clock(x, j.cam)); let now = Math.max(0, want[0] - (j.lead ?? 2)); const i0 = where(sc, want[0]).i; now = Math.max(now, starts[i0]);
+  const step = (dt, draw) => { t.R.render = (what, cam) => { if (draw || what !== t.scene) render(what, cam); }; now += dt; const w = where(sc, now); t.draw(w.t, w.g, w.i, dt, true, null); };
+  for (const [n, at] of want.entries()) {
+    while (at - now > 1 / 60 + 1e-6) { step(1 / 60, false); await t.ready?.(); } if (j.box) { // only the patch of screen around one player, at full density
+      step(Math.max(1e-6, at - now), false); const a = t.actors[j.box.who].root.position, p = new T.Vector3(a.x, j.box.y ?? 0.95, a.z).project(t.cam), R = t.ratio, W = j.w * R, H = j.h * R, bw = j.box.w, bh = j.box.h, x = (p.x + 1) / 2 * W - bw / 2, y = (1 - p.y) / 2 * H - bh / 2; t.R.setPixelRatio(1); t.R.setSize(bw, bh, false); t.cam.setViewOffset(W, H, x, y, bw, bh); render(t.scene, t.cam); out.push(t.R.domElement.toDataURL(j.png ? "image/png" : "image/jpeg", 0.93)); t.cam.clearViewOffset(); t.R.setPixelRatio(R); t.R.setSize(j.w, j.h, false);
+    } else { step(Math.max(1e-6, at - now), true); out.push(t.R.domElement.toDataURL(j.png ? "image/png" : "image/jpeg", 0.92)); }
+  }
+  t.R.render = render; return { out, film: t.filmed, errs, kind: r.moments[j.moment].kind, text: r.moments[j.moment].text, hit: sc.hit, segs: sc.segs, touches: sc.touches ?? [] };
+};
+window.ready = true;
+</script>

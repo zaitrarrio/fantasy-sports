@@ -1,0 +1,50 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
+  });
+  try {
+    const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    p.setDefaultTimeout(8000);
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e));
+    const click = (name) =>
+      p.getByRole("button", { name, exact: true }).click();
+    await p.goto(process.env.URL || "http://localhost:5173");
+    await click("How to play");
+    await click("Close");
+    await p.locator(".league.soccer").click();
+    await click("Close");
+    await click("Players");
+    assert.equal(await p.locator("article").count(), 60);
+    await p.getByLabel("Sport", { exact: true }).selectOption("football");
+    assert.equal(await p.locator("article").count(), 32);
+    await p.getByLabel("Search players").fill("Voss");
+    await p.locator(".portrait").click();
+    await click("Add to watchlist");
+    await click("Close");
+    await p.reload();
+    await click("Watchlist");
+    assert.equal(await p.locator("article").count(), 1);
+    await click("League hub");
+    for (const sport of ["soccer", "football"]) {
+      await p.locator(".league." + sport).click();
+      await p.locator("#new-team").fill(sport + " club");
+      await click("Start the draft");
+      await click("Watchlist");
+      await click("Finish the draft for me");
+      await click("Just show the scores");
+      await click("Skip to the result");
+      await click("Home");
+      await p.reload();
+      await p.locator(".league." + sport).waitFor();
+      assert.match(await p.locator(".league." + sport).innerText(), /Week 2/);
+      console.log(sport, "passed");
+    }
+    assert.match(await p.locator(".league.soccer").innerText(), /Week 2/);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+})();

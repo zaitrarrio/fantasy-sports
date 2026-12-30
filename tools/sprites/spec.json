@@ -1,0 +1,796 @@
+{
+ "name": "soccer-fantasy",
+ "fps": 24,
+ "model": "ltx25-distill-dense",
+ "ground": "#18a848",
+ "kit": {
+  "shirt": "#a82c78",
+  "shirt2": "#2747b8",
+  "shorts": "#a82c78",
+  "socks": "#a82c78",
+  "gk": "#a82c78",
+  "num": "#ffffff"
+ },
+ "style": "A real woman soccer player, {who}, filmed in a real studio by one locked camera on a long lens: photographic detail, real skin with pores and sweat, real hair, real cloth with folds and creases, crisp focus, even soft light. She wears a plain magenta soccer kit with blue trim and soccer boots. The whole background and floor are one flat bright green with no shadows, no lines and nothing else in it. ",
+ "keep": " Her whole body from hair to boots stays inside the picture the whole time. One woman only, no ball. The camera never moves, zooms or cuts. Same face, same hair, same kit throughout. No text, no logos.",
+ "views": {
+  "front": -20,
+  "side": -65,
+  "act": -50,
+  "back": -140,
+  "rear": -105,
+  "away": -176,
+  "ahead": -12
+ },
+ "sizes": {
+  "tall": {
+   "size": [
+    768,
+    1024
+   ],
+   "span": 2.3
+  },
+  "square": {
+   "size": [
+    1024,
+    1024
+   ],
+   "span": 2.7
+  },
+  "wide": {
+   "size": [
+    1280,
+    768
+   ],
+   "span": 2.5
+  }
+ },
+ "clips": {
+  "run_side": {
+   "view": "side",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "run"
+   ],
+   "loop": true,
+   "say": "She sprints flat out, seen from the side, going right. The camera travels beside her at exactly her speed, so she stays in the same spot in the middle of the picture while her legs drive: high knees, heels kicking up behind, elbows bent and arms pumping hard. The same powerful even stride over and over."
+  },
+  "run_back": {
+   "view": "back",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "run"
+   ],
+   "loop": true,
+   "say": "She sprints flat out away from us, seen from behind and slightly to one side. The camera travels behind her at exactly her speed, so she stays in the same spot in the middle of the picture while her legs drive: heels kicking up, arms pumping hard. The same powerful even stride over and over. We never see her face."
+  },
+  "run_front": {
+   "view": "front",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "run"
+   ],
+   "loop": true,
+   "say": "She sprints flat out towards us, seen from the front. The camera travels ahead of her at exactly her speed, so she stays in the same spot and the same size in the middle of the picture while her legs drive: high knees, arms pumping hard, eyes up. The same powerful even stride over and over."
+  },
+  "jog_side": {
+   "view": "side",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 3,
+   "phase": 1.2,
+   "tags": [
+    "jog"
+   ],
+   "loop": true,
+   "say": "She jogs at an easy pace, seen from the side, going right. The camera travels beside her at exactly her speed, so she stays in the same spot in the middle of the picture: short relaxed strides, low knees, elbows softly bent, head up watching play. The same easy even stride over and over."
+  },
+  "jog_back": {
+   "view": "back",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 3,
+   "phase": 1.2,
+   "tags": [
+    "jog"
+   ],
+   "loop": true,
+   "say": "She jogs at an easy pace away from us, seen from behind and slightly to one side. The camera travels behind her at exactly her speed, so she stays in the same spot in the middle of the picture: short relaxed strides, elbows softly bent. The same easy even stride over and over. We never see her face."
+  },
+  "idle": {
+   "view": "act",
+   "frame": "tall",
+   "seconds": 3,
+   "tags": [
+    "idle"
+   ],
+   "in": "S",
+   "out": "S",
+   "say": "She stands ready on the balls of her feet, breathing, shoulders rising and falling, weight shifting slightly, eyes following play. She stays on the spot."
+  },
+  "idle_back": {
+   "view": "back",
+   "frame": "tall",
+   "seconds": 3,
+   "tags": [
+    "idle"
+   ],
+   "in": "B",
+   "out": "B",
+   "say": "Seen from behind. She stands ready on the balls of her feet, breathing, weight shifting slightly, watching play far ahead of her. She stays on the spot and never turns round."
+  },
+  "kick": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 4,
+   "tags": [
+    "kick"
+   ],
+   "in": "S",
+   "out": "S",
+   "say": "She practises her shooting action without a ball. She takes one step, plants her left foot, draws her right leg far back with the knee bent, then whips it through in one explosive full power strike, right leg following through to waist height, left arm out wide for balance. She lands, settles and stands ready again. She strikes once only."
+  },
+  "kick_back": {
+   "view": "back",
+   "frame": "square",
+   "seconds": 4,
+   "tags": [
+    "kick"
+   ],
+   "in": "B",
+   "out": "B",
+   "say": "Seen from behind. She practises her shooting action without a ball. She takes one step away from us, plants her left foot, draws her right leg far back with the knee bent, then whips it through away from us in one explosive full power strike, right leg following through high in front of her, arms out wide for balance. She lands, settles and stands ready again. She strikes once only and never turns round."
+  },
+  "header": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 4,
+   "tags": [
+    "header"
+   ],
+   "in": "S",
+   "out": "S",
+   "say": "She practises a jumping header without a ball. She bends her knees, jumps once straight up off both feet, arches her back in the air with her elbows bent and out to the sides, hands below her shoulders the whole time, snaps her forehead sharply forward at the top of the jump, lands softly on bent knees and stands ready again. She jumps once only."
+  },
+  "slide": {
+   "view": "act",
+   "frame": "wide",
+   "seconds": 4,
+   "x": -1.0,
+   "tags": [
+    "slide"
+   ],
+   "in": "S",
+   "say": "She takes two running steps to the right, drops onto her left hip and slides along the floor with her right leg stretched out in front and her left leg folded beneath her, one hand on the ground, then tucks her foot under and pops back up to standing."
+  },
+  "fall": {
+   "view": "act",
+   "frame": "wide",
+   "seconds": 4,
+   "x": -1.0,
+   "tags": [
+    "fall"
+   ],
+   "in": "S",
+   "say": "She is running to the right when her trailing foot is clipped; she stumbles, falls forward onto her hands and hip, rolls once onto her side, winces and holds her shin."
+  },
+  "joy": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 4,
+   "tags": [
+    "joy"
+   ],
+   "in": "S",
+   "say": "She has just scored. She throws both arms wide and roars with joy, then punches the air with both fists and jumps on the spot, laughing."
+  },
+  "sad": {
+   "view": "act",
+   "frame": "tall",
+   "seconds": 3,
+   "tags": [
+    "sad"
+   ],
+   "in": "S",
+   "say": "She has just conceded. She slowly raises both hands to the top of her head, blows out a long breath, and looks down at the ground. She stays on the spot."
+  },
+  "dribble_side": {
+   "view": "side",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 5,
+   "phase": 1.2,
+   "tags": [
+    "dribble"
+   ],
+   "loop": true,
+   "say": "She runs with quick short steps as if pushing a soccer ball along the ground in front of her, seen from the side, going right. The camera travels beside her at exactly her speed, so she stays in the same spot in the middle of the picture: knees soft, eyes flicking down, arms out a little for balance, and on every stride her right boot flicks forward low to the ground with the toes pointed down. The same even stride over and over."
+  },
+  "dribble_back": {
+   "view": "back",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 5,
+   "phase": 1.2,
+   "tags": [
+    "dribble"
+   ],
+   "loop": true,
+   "say": "Seen from behind and slightly to one side, and that view never changes. She runs away from us at real speed with quick short steps, chest over her toes, three or four steps every second, each foot nudging forward low along the ground. The camera travels behind her at exactly her speed, so she stays in the same spot in the middle of the picture. The same quick even stride over and over. She never turns and we never see her face."
+  },
+  "dribble_front": {
+   "view": "front",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 5,
+   "phase": 1.2,
+   "tags": [
+    "dribble"
+   ],
+   "loop": true,
+   "say": "She runs towards us at real speed with quick short steps, chest over her toes, eyes down, three or four steps every second, both elbows bent and pumping. The camera travels ahead of her at exactly her speed, so she stays in the same spot and the same size in the middle of the picture. The same quick even stride over and over. She faces us the whole time and never turns."
+  },
+  "start": {
+   "view": "side",
+   "frame": "wide",
+   "seconds": 2,
+   "x": -1.1,
+   "tags": [
+    "start"
+   ],
+   "in": "S",
+   "say": "She stands still, then bursts into a sprint to the right: she drops low, leans far forward, drives hard off her back foot, and takes three short powerful steps, arms pumping."
+  },
+  "stop": {
+   "view": "side",
+   "to": -35,
+   "last": 37,
+   "frame": "wide",
+   "seconds": 2,
+   "x": -1.1,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "stop"
+   ],
+   "in": "S",
+   "say": "She is running fast to the right, then stops dead: she sinks low, digs in her heels with short braking steps, leans back, arms out wide for balance, and comes to a standstill with bent knees."
+  },
+  "cut_left": {
+   "view": "back",
+   "frame": "square",
+   "seconds": 2,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "cut"
+   ],
+   "in": "B",
+   "say": "Seen from behind. She is running away from us, plants her right foot hard out to the side, dips her left shoulder, and drives off sharply to the left, whole body leaning into the turn."
+  },
+  "cut_right": {
+   "view": "back",
+   "frame": "square",
+   "seconds": 2,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "cut"
+   ],
+   "in": "B",
+   "say": "Seen from behind. She is running away from us, plants her left foot hard out to the side, dips her right shoulder, and drives off sharply to the right, whole body leaning into the turn."
+  },
+  "turn": {
+   "view": "act",
+   "to": 65,
+   "last": 38,
+   "frame": "square",
+   "seconds": 2,
+   "speed": 3,
+   "phase": 1.2,
+   "tags": [
+    "turn"
+   ],
+   "in": "S",
+   "say": "She is jogging to the right, then brakes, spins right round on the balls of her feet to face the other way, and sets off to the left."
+  },
+  "walk_side": {
+   "view": "side",
+   "last": 50,
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 1.4,
+   "phase": 1.2,
+   "tags": [
+    "walk"
+   ],
+   "loop": true,
+   "say": "She walks briskly, seen from the side, going right. The camera travels beside her at exactly her speed, so she stays in the same spot in the middle of the picture: relaxed upright walk, heel then toe, arms swinging loosely, head up watching play. The same even walk over and over."
+  },
+  "backpedal": {
+   "view": "front",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 1.4,
+   "phase": 1.2,
+   "tags": [
+    "backpedal"
+   ],
+   "loop": true,
+   "say": "She faces us and jogs backwards away from us, watching play. The camera travels with her at exactly her speed, so she stays in the same spot in the middle of the picture: light quick backward steps on the balls of her feet, knees bent, body upright, arms bent and out a little. The same even rhythm over and over."
+  },
+  "shuffle": {
+   "view": "front",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 1.4,
+   "phase": 1.2,
+   "tags": [
+    "shuffle"
+   ],
+   "loop": true,
+   "say": "She faces the camera the whole time, chest and hips square to us, in a low defensive stance with her arms out. She side-steps to the right of the picture with quick small steps, feet apart, then together, then apart, never crossing and never turning to run. The camera travels with her, so she stays in the same spot in the middle of the picture. The same side step over and over."
+  },
+  "pass": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 2,
+   "out": "S",
+   "tags": [
+    "pass"
+   ],
+   "in": "S",
+   "say": "She practises a side-foot pass without a ball. One short step, she plants her left foot, turns her right foot outwards and swings it through low and smooth with a locked ankle, a short controlled follow through below knee height, then stands ready again. She passes once only."
+  },
+  "trap": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 2,
+   "tags": [
+    "trap"
+   ],
+   "in": "S",
+   "say": "She practises controlling a pass without a ball. She reaches her right foot a little forward and low with the toes up, gives with it as if cushioning a ball, sets the foot down and steps forward onto it."
+  },
+  "tackle": {
+   "view": "act",
+   "frame": "wide",
+   "seconds": 2,
+   "x": -0.6,
+   "tags": [
+    "tackle"
+   ],
+   "in": "S",
+   "say": "She makes a standing tackle with nothing on the ground: from standing she drives one long low step to the right, sinks deep on her bent back leg, and stabs her right foot hard through low along the ground, body leaning in, arms out for balance, then pushes back up to standing. There is no ball anywhere."
+  },
+  "shield": {
+   "view": "back",
+   "frame": "tall",
+   "seconds": 2,
+   "out": "B",
+   "tags": [
+    "shield"
+   ],
+   "in": "B",
+   "say": "Seen from behind. She shields a ball with her body: low wide stance, backside out, arms out to hold somebody off, glancing over one shoulder, shifting her weight from foot to foot. She stays on the spot."
+  },
+  "rise": {
+   "view": "act",
+   "frame": "wide",
+   "seconds": 3,
+   "tags": [
+    "rise"
+   ],
+   "in": "S",
+   "say": "She is lying on the ground on her side after a fall. She puts one hand down, tucks one foot under her, pushes herself up and stands upright, small in the picture. The camera is bolted down far away: it never moves, tilts or zooms, and the empty floor all round her stays in view.",
+   "after": "fall"
+  },
+  "stumble": {
+   "view": "side",
+   "frame": "wide",
+   "seconds": 2,
+   "x": -1.1,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "stumble"
+   ],
+   "in": "S",
+   "say": "She is running to the right when her front foot catches and she trips: her body pitches far forward, almost falling, arms flung out, one hand nearly touching the floor, two long staggering steps, then she just catches her balance and straightens up."
+  },
+  "run_rear": {
+   "view": "rear",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "run"
+   ],
+   "loop": true,
+   "say": "She sprints flat out, seen from behind her shoulder, almost from the side, going right and slightly away from us. The camera travels with her at exactly her speed, so she stays in the same spot in the middle of the picture while her legs drive: high knees, heels kicking up behind, elbows bent and arms pumping hard. The same powerful even stride over and over. We hardly see her face."
+  },
+  "run_away": {
+   "view": "away",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 6.6,
+   "phase": 1.2,
+   "tags": [
+    "run"
+   ],
+   "loop": true,
+   "say": "She sprints flat out directly away from us, seen exactly from behind. The camera travels behind her at exactly her speed, so she stays in the same spot in the middle of the picture while her legs drive: heels kicking up towards us, soles of the boots showing, elbows pumping either side. The same powerful even stride over and over. We never see her face."
+  },
+  "jog_front": {
+   "view": "ahead",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 3,
+   "phase": 1.2,
+   "tags": [
+    "jog"
+   ],
+   "loop": true,
+   "say": "She jogs at an easy pace towards us, seen from the front. The camera travels ahead of her at exactly her speed, so she stays in the same spot in the middle of the picture: short relaxed strides, low knees, elbows softly bent, eyes up. The same easy even stride over and over."
+  },
+  "jog_rear": {
+   "view": "rear",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 3,
+   "phase": 1.2,
+   "tags": [
+    "jog"
+   ],
+   "loop": true,
+   "say": "She jogs at an easy pace, seen from behind her shoulder, almost from the side, going right and slightly away from us. The camera travels with her at exactly her speed, so she stays in the same spot in the middle of the picture: short relaxed strides, elbows softly bent. The same easy even stride over and over. We hardly see her face."
+  },
+  "jog_away": {
+   "view": "away",
+   "frame": "tall",
+   "seconds": 3,
+   "speed": 3,
+   "phase": 1.2,
+   "tags": [
+    "jog"
+   ],
+   "loop": true,
+   "say": "She jogs at an easy pace directly away from us, seen exactly from behind. The camera travels behind her at exactly her speed, so she stays in the same spot in the middle of the picture: short relaxed strides, elbows softly bent, heels lifting towards us. The same easy even stride over and over. We never see her face."
+  },
+  "idle_side": {
+   "view": "rear",
+   "frame": "tall",
+   "seconds": 2,
+   "tags": [
+    "idle"
+   ],
+   "in": "SR",
+   "out": "SR",
+   "say": "Seen from the side and slightly from behind. She stands at rest with both feet flat on the ground the whole time, breathing, shoulders rising and falling, turning her head a little as she watches play ahead of her. Her feet do not move."
+  },
+  "idle_front": {
+   "view": "ahead",
+   "frame": "tall",
+   "seconds": 2,
+   "tags": [
+    "idle"
+   ],
+   "in": "SF",
+   "out": "SF",
+   "say": "Seen from the front, facing us. She stands at rest with both feet flat on the ground the whole time, breathing, shoulders rising and falling, turning her head a little as she watches play. Her feet do not move and she never turns round."
+  },
+  "idle_away": {
+   "view": "away",
+   "frame": "tall",
+   "seconds": 2,
+   "tags": [
+    "idle"
+   ],
+   "in": "SA",
+   "out": "SA",
+   "say": "Seen exactly from behind, facing directly away from us. She stands at rest with both feet flat on the ground the whole time, breathing, shoulders rising and falling, turning her head a little as she watches play. Her feet do not move and she never turns round."
+  },
+  "joy_knees": {
+   "view": "act",
+   "frame": "wide",
+   "seconds": 3,
+   "x": -1.0,
+   "tags": [
+    "joy"
+   ],
+   "in": "S",
+   "say": "She has just scored. She runs two steps to the right, drops onto both knees and slides, leaning back with both fists clenched and arms out wide, roaring. The camera stays far back and she stays the same size, knees and boots in the picture."
+  },
+  "joy_leap": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 3,
+   "tags": [
+    "joy"
+   ],
+   "in": "S",
+   "say": "She has just scored. She leaps high off both feet punching one fist into the air, lands, spreads her arms wide like wings and turns her face up, laughing."
+  }
+ },
+ "keeper": {
+  "ready": {
+   "view": "act",
+   "frame": "tall",
+   "seconds": 3,
+   "anim": 9,
+   "tags": [
+    "ready"
+   ],
+   "in": "K",
+   "out": "K",
+   "say": "The goalkeeper holds exactly this ready stance, knees slightly bent, both gloved hands open in front of her, breathing, swaying very slightly from foot to foot, eyes locked on play. She does not squat down or stand up. She stays on the spot."
+  },
+  "ready_back": {
+   "view": "back",
+   "frame": "tall",
+   "seconds": 3,
+   "anim": 9,
+   "tags": [
+    "ready"
+   ],
+   "in": "KB",
+   "out": "KB",
+   "say": "Seen from behind. The goalkeeper holds exactly this ready stance, knees slightly bent, both gloved hands open at her sides, breathing, swaying very slightly from foot to foot, watching play far ahead of her. She never turns round. She stays on the spot."
+  },
+  "ready_front": {
+   "view": "ahead",
+   "frame": "tall",
+   "seconds": 2,
+   "anim": 9,
+   "tags": [
+    "ready"
+   ],
+   "in": "KF",
+   "out": "KF",
+   "say": "The goalkeeper holds exactly this ready stance, knees slightly bent, both gloved hands open in front of her, breathing, swaying very slightly from foot to foot, eyes locked on play. She does not squat down or stand up. She stays on the spot."
+  },
+  "ready_away": {
+   "view": "away",
+   "frame": "tall",
+   "seconds": 2,
+   "anim": 9,
+   "tags": [
+    "ready"
+   ],
+   "in": "KA",
+   "out": "KA",
+   "say": "Seen from behind. The goalkeeper holds exactly this ready stance, knees slightly bent, both gloved hands open at her sides, breathing, swaying very slightly from foot to foot, watching play far ahead of her. She never turns round. She stays on the spot."
+  },
+  "dive_back": {
+   "view": "back",
+   "frame": "wide",
+   "seconds": 4,
+   "anim": 9,
+   "x": -1.1,
+   "tags": [
+    "dive"
+   ],
+   "in": "KB",
+   "say": "Seen from behind. From her crouch the goalkeeper pushes off one leg and dives full stretch to the right of the picture, body long and horizontal in the air, both gloved hands reaching, lands on her side and slides, then stays down. We see her back the whole time."
+  },
+  "dive_away": {
+   "view": "away",
+   "frame": "wide",
+   "seconds": 4,
+   "anim": 9,
+   "x": -1.1,
+   "tags": [
+    "dive"
+   ],
+   "in": "KB",
+   "say": "Seen from behind. From her crouch the goalkeeper pushes off one leg and dives full stretch to the right of the picture, body long and horizontal in the air, both gloved hands reaching, lands on her side and slides, then stays down. We see her back the whole time."
+  },
+  "dive": {
+   "view": "front",
+   "frame": "wide",
+   "seconds": 4,
+   "anim": 9,
+   "x": -1.1,
+   "tags": [
+    "dive"
+   ],
+   "in": "K",
+   "say": "From her crouch the goalkeeper pushes off one leg and dives full stretch to the right of the picture, body long and horizontal in the air, both gloved hands reaching, lands on her side and slides, then stays down and pushes up onto one knee."
+  },
+  "catch": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 4,
+   "anim": 9,
+   "tags": [
+    "catch"
+   ],
+   "in": "K",
+   "say": "A white and black soccer ball flies in fast from the right edge of the picture at chest height. The goalkeeper steps to it, catches it cleanly in both gloved hands in front of her chest, pulls it in tight and hugs it with both arms, bending over it slightly, then stands still holding the ball against her chest until the end. She keeps hold of the ball the whole time."
+  },
+  "shuffle_ready": {
+   "view": "front",
+   "frame": "tall",
+   "seconds": 3,
+   "anim": 9,
+   "tags": [
+    "shuffle"
+   ],
+   "loop": true,
+   "say": "The goalkeeper stays low in her ready stance and shuffles sideways to the right of the picture with quick side steps, feet never crossing, gloves open in front of her. The camera travels sideways with her at exactly her speed, so she stays in the same spot in the middle of the picture. The same even rhythm over and over."
+  },
+  "punch": {
+   "view": "front",
+   "frame": "square",
+   "seconds": 2,
+   "anim": 9,
+   "tags": [
+    "punch"
+   ],
+   "in": "K",
+   "say": "The goalkeeper takes one step, springs up off one leg and pushes both open gloves high above her head and to the right of the picture, as if tipping a ball over the bar, then lands on her feet."
+  },
+  "parry": {
+   "view": "front",
+   "frame": "wide",
+   "seconds": 2,
+   "anim": 9,
+   "x": -0.7,
+   "tags": [
+    "dive"
+   ],
+   "in": "K",
+   "say": "The goalkeeper saves a low shot: her near leg folds under her and she drops fast onto her hip and side, to the right of the picture, stretching both open gloves out low along the ground as far as she can reach, then lies there on her side. No ball in the picture."
+  },
+  "rise_ball": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 3,
+   "tags": [
+    "rise"
+   ],
+   "in": "K",
+   "say": "The goalkeeper holds a white and black soccer ball tight against her chest with both arms. She drops onto both knees, folding over the ball, then gets one foot under her, stands up again and looks upfield. She keeps hold of the ball the whole time.",
+   "after": "catch"
+  },
+  "throw": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 2,
+   "tags": [
+    "throw"
+   ],
+   "in": "S",
+   "say": "The goalkeeper practises an overarm throw without a ball: she steps forward, right arm drawn far back, then whips it over the top like a bowler and follows through."
+  },
+  "goalkick": {
+   "view": "act",
+   "frame": "square",
+   "seconds": 2,
+   "tags": [
+    "kick"
+   ],
+   "in": "S",
+   "say": "The goalkeeper practises a goal kick without a ball: two quick steps, she plants her left foot, leans back and swings her right leg through in a long high powerful kick, arms wide. She kicks once only."
+  }
+ },
+ "cast": {
+  "outfield": [
+   "run_side",
+   "run_back",
+   "run_front",
+   "jog_side",
+   "jog_back",
+   "idle",
+   "idle_back",
+   "kick",
+   "kick_back",
+   "header",
+   "slide",
+   "fall",
+   "joy",
+   "sad"
+  ],
+  "GK": [
+   "run_side",
+   "jog_side",
+   "idle",
+   "idle_back",
+   "kick",
+   "ready",
+   "ready_back",
+   "dive",
+   "dive_back",
+   "catch",
+   "sad",
+   "joy"
+  ],
+  "next": {
+   "outfield": ["dribble_side", "dribble_back", "start", "stop", "turn", "walk_side", "pass", "run_rear", "run_away", "jog_front", "jog_rear", "jog_away", "idle_side", "joy_knees", "joy_leap", "idle_front", "idle_away", "rise"],
+   "GK": ["shuffle_ready", "parry", "run_back", "run_front", "jog_back", "jog_front", "ready_front", "ready_away", "dive_away"]
+  }
+ },
+ "redraw": {"okafor/kick_back": [2]},
+ "again": {"solis/kick": [35, 36], "kovac/kick_back": [30], "bara/catch": [25], "brenner/catch": [18], "weiss/catch": [25], "kira-vance/catch": [26]},
+ "hair": {"adeleke": ["idle", "idle_back", "run_side", "run_back", "jog_back", "joy", "sad", "kick", "kick_back", "header", "fall", "slide"]},
+ "caught": {"bara": [26, 0.317, 1.33], "brenner": [19, 0.63, 1.56], "weiss": [26, 0.3, 1.71], "kira-vance": [27, 0.6, 1.53]},
+ "until": {},
+ "finer": {"anker/header": 70, "ashford/slide": 70, "brenner/walk_side": 78, "falk/settle_away": 70, "fenn/run_back": 70, "fenn/run_side": 70, "holloway/slide": 70, "kovac/jog_front": 70, "kovac/pass": 78, "kowalska/idle_away": 70, "ndiaye/idle_side": 70, "okafor/run_away": 70, "weiss/parry": 78},
+ "fine": ["adeleke/start", "anker/start", "halden/start", "solis/start", "vasquez/start", "fenn/stop", "halden/stop", "holloway/stop", "ibarra/stop", "strom/stop", "vasquez/stop", "renner/turn"],
+ "dropped": {
+  "solis/turn": "a ball rolls through it at her feet the whole time",
+  "weiss/dive_away": "she squats down and lies on her front: no dive",
+  "kira-vance/dive_away": "she squats down and lies on her front: no dive",
+  "adeleke/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "fenn/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "harrow/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "kowalska/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "mensah/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "ndiaye/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "okafor/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "solace/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "strom/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more",
+  "vasquez/joy_leap": "her raised hands leave the top of the picture for a fifth of a second or more"
+ },
+ "shelved": {
+  "dribble_front": "comes out in such slow motion that three seconds do not hold one stride",
+  "shuffle": "the steps do not repeat, and nobody but a keeper side-steps in the game",
+  "rise": "asked plainly, only one player in four gets up at all",
+  "rise_ball": "the camera moves in on her here too",
+  "backpedal": "good film, but nobody runs backwards in the game yet",
+  "cut_left": "good film, but the game has hardly a turn sharp enough for it",
+  "cut_right": "good film, but the game has hardly a turn sharp enough for it",
+  "stumble": "good film, but nobody trips in the game yet",
+  "trap": "good film, but the game has no first touch from standing",
+  "shield": "good film, but nobody holds the ball up in the game yet",
+  "tackle": "good film, but the game only has sliding fouls so far",
+  "throw": "good film, but the game never shows a throw",
+  "punch": "good film, but no shot in the game goes over her",
+  "goalkick": "a ball flashes up in it, and the game never shows a goal kick"
+ },
+ "retakes": {
+  "why": {
+   "adeleke": "her hair was fixed in front of her eyes on the model, and the film copied it; the model is right now",
+   "run_side": "the stride hitches or flickers where it repeats",
+   "header": "her hands are above her head as she meets the ball, which looks like handball; ask for arms out to the sides"
+  },
+  "clips": [
+   "adeleke/run_side",
+   "adeleke/run_back",
+   "adeleke/run_front",
+   "adeleke/jog_side",
+   "adeleke/jog_back",
+   "adeleke/idle",
+   "adeleke/idle_back",
+   "adeleke/kick",
+   "adeleke/kick_back",
+   "adeleke/header",
+   "adeleke/slide",
+   "adeleke/fall",
+   "adeleke/joy",
+   "adeleke/sad",
+   "strom/run_side",
+   "solace/run_side",
+   "kestrel/run_side",
+   "holloway/run_side",
+   "weiss/run_side",
+   "fenn/run_side",
+   "vasquez/run_side",
+   "kira-vance/catch",
+   "okafor/header",
+   "mensah/header",
+   "ashford/header",
+   "talvi/header"
+  ]
+ }
+}

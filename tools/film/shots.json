@@ -1,0 +1,20 @@
+{
+  "look": "Photorealistic live sports broadcast, shot on a long lens at night under bright stadium floodlights, shallow depth of field, real skin with sweat, natural motion blur, drifting red smoke, packed crowd behind. ",
+  "keep": " Same woman, same face, same plain unbranded kit and shirt number throughout. Every player on the pitch is a woman. The boards round the pitch are plain black with no writing; no brands, no logos, no text, no captions. Sound: a huge crowd roaring, boots on grass.",
+  "model": "ltx25-distill-dense",
+  "size": [
+    1088,
+    1920
+  ],
+  "seconds": 5,
+  "shots": {
+    "okafor-strike": "Hard cut to a low camera behind the goal net, looking out through the net at the pitch at night, red smoke in the stands: the same striker in the same black shirt with the green sash and number 9 sprints onto a rolling football at the edge of the penalty area and strikes it hard with her right foot. The ball flies straight at the camera and rips into the net, which bulges towards us, water spraying off it. Behind it she throws her arms wide and screams.",
+    "okafor-celebrate": "She bursts into a sprint towards the camera, screaming with joy, arms thrown wide, slides onto both knees on the wet grass right in front of the lens and pumps both fists, chest heaving. The camera pulls back with her.",
+    "brenner-save": "Hard cut to a camera beside the goalpost at night, red smoke in the stands: the same goalkeeper in the same black shirt with the green sash and number 1, and black gloves, springs off one foot and dives sideways through the air, body fully stretched and horizontal, both hands together, and punches a flying football away from the top corner. She lands on her side on the grass and slides.",
+    "talvi-header": "She takes two steps back, eyes up, then leaps high off both feet as a football drops out of the floodlights, arches her back and heads it hard straight past the camera, blonde braid whipping. She lands on bent knees. Only her and the ball, nobody else.",
+    "rose-run": "The running back catches a football thrown to her chest, tucks it under her right arm and explodes forward at full sprint straight at the camera, cuts hard to one side past a diving defender in a white jersey, turf spraying from her cleats.",
+    "marlowe-throw": "The quarterback raises the football in both hands, drops back two steps, plants her back foot and hurls a long pass over the camera with her right arm, following through hard, then tracks its flight and punches the air.",
+    "calder-hit": "The linebacker drops into a low stance, breath steaming, then charges and drives her shoulder into a ball carrier in a white jersey, wrapping both arms and slamming her to the turf, then springs up flexing and roaring at the crowd.",
+    "talvi-celebrate": "She sprints straight at the camera screaming with joy, arms spread wide, then stops right in front of the lens, grabs the front of her shirt with both hands and roars, sweat on her face, hair flying. The camera pulls back with her. Only her, nobody else."
+  }
+}

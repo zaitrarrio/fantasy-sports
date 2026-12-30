@@ -1,0 +1,30 @@
+# fv-serve (zaitrarrio/fastvideo-rs) for the motion shoot: LTX-2.5, dense two-stage, on one 80 GB or larger GPU.
+# Clips and jobs stay on the container disk, so nothing is written to the weights volume and no storage account is needed.
+[server]
+bind = "0.0.0.0:8000"
+state_dir = "/fvstate"
+[auth]
+mode = "keys"
+key_store = "memory"
+[artifacts]
+backend = "local"
+[jobs]
+backend = "file"
+[engine]
+backend = "cuda"
+post_encoder = "auto"
+[[models]]
+variant = "ltx25-distill-dense"
+resident = true
+[protocols]
+openai_videos = false
+fastwan = false
+minimax = false
+fal = false
+fal_director = false
+ltx = false
+reactor = false
+native = true
+[limits]
+queue_max = 64
+body_max_mb = 16
