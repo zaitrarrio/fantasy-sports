@@ -1,5 +1,5 @@
 import { useWatchlist } from "./lib/watchlist";
-import { useEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useRef, useMemo, useState } from "react";
 import * as L from "./lib/league.ts";
 import { AthleteRow, full, photo, thumb } from "./ui.tsx";
 
@@ -17,10 +17,11 @@ export function Draft({
     turn = L.onClock(l),
     n = l.picks.length,
     lastPick = l.picks[n - 1];
-  useEffect(() => {
+  const pendingPick = useRef<number | undefined>(undefined);
+  useLayoutEffect(() => {
     if (!turn || turn === "me") return;
-    const t = setTimeout(() => set(L.pick(l, L.autoPick(l, turn))), 750);
-    return () => clearTimeout(t);
+    pendingPick.current = window.setTimeout(() => set(L.pick(l, L.autoPick(l, turn))), 750);
+    return () => clearTimeout(pendingPick.current);
   }, [l, turn, set]);
   const f = L.form(l),
     board = useMemo(
@@ -40,6 +41,8 @@ export function Draft({
     bench = l.rosters.me.find((id) => !slots.includes(id));
   const lastOwner = lastPick ? L.rosterOwner(l, lastPick)! : null;
   const finish = () => {
+    // The draft can stay mounted while the season module downloads.
+    clearTimeout(pendingPick.current);
     let x = l;
     while (L.onClock(x)) x = L.pick(x, L.autoPick(x, L.onClock(x)!));
     set(x);

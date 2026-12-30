@@ -11,6 +11,11 @@ import assert from "node:assert/strict";
     p.on("pageerror", (e) => errors.push(e));
     const click = (name) =>
       p.getByRole("button", { name, exact: true }).click();
+    // Let any stale 750ms AI pick fire before the season screen loads.
+    await p.route("**/assets/Season-*.js", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.continue();
+    });
     await p.goto(process.env.URL || "http://localhost:5173");
     await click("How to play");
     await click("Close");
