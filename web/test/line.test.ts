@@ -14,7 +14,7 @@ test("small pictures come before full-size film, and what nobody wants any more 
 });
 test("the match waits a moment for film that is late, and then goes on without it", async () => {
   const t = S.theatre(S.VIEWS[0]), page = (big: boolean) => ({ big, tex: null, failed: false, gone: false, clip: { id: "nobody/idle" }, look: "" }), after = (ms: number, due: any[]) => { t.due = due; t.since = performance.now() - ms; return t.loaded(); };
-  t.filmed = true; assert.equal(after(100, [page(true)]), false); assert.equal(after(2100, [page(true)]), true); assert.equal(after(2100, [page(false)]), false); assert.equal(after(3100, [page(false)]), true); assert.ok(t.stats().waited > 5000);
+  t.soccerFilm = true; assert.equal(after(100, [page(true)]), false); assert.equal(after(2100, [page(true)]), true); assert.equal(after(2100, [page(false)]), false); assert.equal(after(3100, [page(false)]), true); assert.ok(t.stats().waited > 5000);
 });
 test("a graphics card that is far behind gets a size it can draw within seconds; one hitch, or a card that keeps up, changes nothing", async () => {
   const { Theatre } = await load("../src/watch/theatre.js"), at = (ratio: number) => Object.assign(Object.create(Theatre.prototype), { ratio, slow: 0, W: 1400, H: 800, R: { setPixelRatio() {}, setSize() {}, shadowMap: {} }, world: { sun: { shadow: { mapSize: { set() {} } } } } });

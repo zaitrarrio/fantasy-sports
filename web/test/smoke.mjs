@@ -76,6 +76,10 @@ import assert from "node:assert/strict";
       if (sport === "basketball") {
         await click("Watch week 1");
         const replay = p.getByRole("dialog", { name: "Basketball replay" });
+        await replay.locator("canvas[data-ready=true]").waitFor();
+        await click("Pause");
+        await click("Next");
+        await click("Play");
         await replay.getByText("Final", { exact: true }).click();
         assert.equal(await replay.locator("table").count(), 2);
         await click("Close");

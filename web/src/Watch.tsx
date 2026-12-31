@@ -4,7 +4,7 @@ import { reel } from "./lib/highlights.ts";
 import { castOf, sceneFor, sceneLength, sceneSteps, type Scene } from "./watch/plays.ts";
 import type { Theatre } from "./watch/theatre.js";
 import { filmsFor, withFilms } from "./lib/films.ts";
-import { PLAYERS } from "./variant.ts";
+
 import { Close, full, photo, thumb } from "./ui.tsx";
 
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
@@ -19,12 +19,13 @@ function Meter({ pulse, show }: { pulse: [at: number, ms: number][]; show: () =>
   const [, again] = useState(0), long = useRef(0), seen = useRef(performance.now()); useEffect(() => { const t = setInterval(() => { for (const [at, ms] of pulse) if (at > seen.current && ms > 50) long.current++; seen.current = pulse.at(-1)?.[0] ?? seen.current; again((n) => n + 1); }, 500); return () => clearInterval(t); }, [pulse]);
   const s = show()?.stats(), end = pulse.at(-1)?.[0] ?? 0, l = pulse.filter(([at]) => at > end - 5000).map(([, ms]) => ms), sum = l.reduce((x, y) => x + y, 0); if (!s || !l.length) return null; const mb = (x: number) => `${Math.round(x / 1e6)} MB`, sent = [s.parts.small, s.parts.large].filter((x) => x !== undefined);
   const rows: [string, string][] = [["Frames a second", (l.length / sum * 1000).toFixed(0)], ["Slowest frame", `${Math.max(...l).toFixed(0)} ms`], ["Pauses over 50 ms", `${long.current}`], ["Drawn at", `${s.size[0]} × ${s.size[1]}${s.ratio < s.full ? ", lowered" : ""}`]];
-  if (s.filmed) rows.push(["Film opened", s.how || "small pictures only"], ["Downloaded", `${mb(s.down)}${sent.length ? sent.every(Boolean) ? ", in parts" : sent.some(Boolean) ? ", partly whole files" : ", whole files" : ""}`], ["Connection", s.speed ? `${(s.speed * 8 / 1e6).toFixed(1)} Mbps` : "measuring"], ["Waited for film", `${(s.waited / 1000).toFixed(1)} s`], ["Film in memory", mb(s.held)]);
+  if (s.graph) rows.push(["Clipgraph", s.graph]);
+  if (s.streamed) rows.push(["Film opened", s.how || "small pictures only"], ["Downloaded", `${mb(s.down)}${sent.length ? sent.every(Boolean) ? ", in parts" : sent.some(Boolean) ? ", partly whole files" : ", whole files" : ""}`], ["Connection", s.speed ? `${(s.speed * 8 / 1e6).toFixed(1)} Mbps` : "measuring"], ["Waited for film", `${(s.waited / 1000).toFixed(1)} s`], ["Film in memory", mb(s.held)]);
   return <dl className="meter">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
 }
 /** One match, played out moment by moment in the 3D stadium. */
 export function Watch({ l, week, index, onIndex, onClose }: { l: L.League; week: number; index: number; onIndex: (i: number) => void; onClose: () => void }) {
-  const filmed = PLAYERS === "film" && l.sport === "soccer";
+  const cutaways = L.leagues[l.sport].game === "football";
   const r = useMemo(() => reel(l.sport, l.seed, week, index), [l.sport, l.seed, week, index]), cast = useMemo(() => castOf(r), [r]);
   const canvas = useRef<HTMLCanvasElement>(null), show = useRef<Theatre | null>(null), lib = useRef<typeof import("./watch/theatre.js") | null>(null), box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(0), [built, setBuilt] = useState(false), [failed, setFailed] = useState(""), [place, setAt] = useState(0), [known, setKnown] = useState(false), [again, setAgain] = useState(false), [paused, setPaused] = useState(false), [fast, setFast] = useState(false), [quiet, setQuiet] = useState(false), [over, setOver] = useState(false), [film, setFilm] = useState<{ src: string; who: string } | null>(null);
@@ -41,7 +42,7 @@ export function Watch({ l, week, index, onIndex, onClose }: { l: L.League; week:
     void (async () => {
       try {
         const m = await import("./watch/theatre.js"); if (dead) return; lib.current = m; m.startAudio(); m.suspend(false);
-        const lite = matchMedia("(pointer:coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4, t = new m.Theatre(c, L.leagues[l.sport].game, lite, filmed); show.current = t; await t.load((x) => !dead && setReady(x)); if (dead) return;
+        const lite = matchMedia("(pointer:coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4, t = new m.Theatre(c, L.leagues[l.sport].game, lite); show.current = t; await t.load((x) => !dead && setReady(x)); if (dead) return;
         const fit = () => t.size(innerWidth, innerHeight); fit(); addEventListener("resize", fit); cleanup.push(() => removeEventListener("resize", fit)); setBuilt(true);
       } catch (e) { console.error(e); if (!dead) setFailed("This device couldn’t start the 3D view. It needs WebGL, and a connection the first time."); }
     })();
@@ -66,7 +67,7 @@ export function Watch({ l, week, index, onIndex, onClose }: { l: L.League; week:
     return () => { dead = true; cancelAnimationFrame(raf); cleanup.forEach((f) => f()); show.current?.dispose(); show.current = null; };
   }, [l.sport]);
   const r0 = useRef(r), c0 = useRef(cast), jump = useRef((_: number) => {}); r0.current = r; c0.current = cast;
-  jump.current = (i) => { const n = Math.max(0, Math.min(r.moments.length - 1, i)), plain = show.current!.take(r.moments[n]) ?? sceneFor(r.moments[n], r, cast), sc = filmed ? plain : withFilms(plain, r.moments[n]); if (!filmed) for (const m of [r.moments[n], r.moments[n + 1]]) if (m) for (const x of filmsFor(m)) void fetchFilm(x.src).catch(() => {}); rolling.current = ""; screen.current?.pause(); setFilm(null); live.current.scene = sc; live.current.clock = 0; live.current.at = n; show.current!.begin(sc); const next = r.moments[n + 1]; if (next) show.current!.ahead(next, () => sceneSteps(next, r, cast)); setAt(n); setKnown(false); setOver(false); };
+  jump.current = (i) => { const n = Math.max(0, Math.min(r.moments.length - 1, i)), plain = show.current!.take(r.moments[n]) ?? sceneFor(r.moments[n], r, cast), sc = cutaways ? withFilms(plain, r.moments[n]) : plain; if (cutaways) for (const m of [r.moments[n], r.moments[n + 1]]) if (m) for (const x of filmsFor(m)) void fetchFilm(x.src).catch(() => {}); rolling.current = ""; screen.current?.pause(); setFilm(null); live.current.scene = sc; live.current.clock = 0; live.current.at = n; show.current!.begin(sc); const next = r.moments[n + 1]; if (next) show.current!.ahead(next, () => sceneSteps(next, r, cast)); setAt(n); setKnown(false); setOver(false); };
   useEffect(() => {
     if (!built) return; let off = false; const t = show.current!; live.current.scene = null; setReady(0.15); setAt(0); setKnown(false); setOver(false);
     t.cast(cast, (x) => !off && setReady(Math.min(0.99, 0.15 + x * 0.84)), r).then((ok) => { if (off || !ok) return; t.setMatch(r, cast); setPaused(false); setReady(1); jump.current(0); }).catch((e) => { console.error(e); if (!off) setFailed("The players for this match couldn’t be loaded. Close it and try again."); });

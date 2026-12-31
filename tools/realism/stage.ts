@@ -21,7 +21,7 @@ export interface Shown { t: number; seg: number; cam: string; rate: number; repl
 
 const box = (v: any) => new Proxy(function () {}, { get: (_, k) => (k in v ? v[k] : k === Symbol.toPrimitive ? () => 0 : box({})), set: (_, k, x) => ((v[k] = x), true), apply: () => undefined });
 export function theatre(view: View) {
-  g.devicePixelRatio = view.dpr; const t = Object.create(Theatre.prototype); Object.assign(t, { fb: false, lite: view.lite, filmed: true, scene: new T.Scene(), cam: new T.PerspectiveCamera(40, view.w / view.h, 0.1, 1400), p: new T.Vector3(0, 8, 30), l: new T.Vector3(0, 1, 0), fov: 40, t: 0, cur: new T.Vector3(), slow: 0, ratio: Theatre.ratio(view.dpr), ball: new T.Mesh(), ring: new T.Mesh(), world: box({ excite: 0, exTarget: 0, t: 0 }), R: box({ capabilities: { maxTextureSize: view.lite ? 8192 : 16384 } }) }); t.size(view.w, view.h); return t;
+  g.devicePixelRatio = view.dpr; const t = Object.create(Theatre.prototype); Object.assign(t, { fb: false, lite: view.lite, soccerFilm: true, scene: new T.Scene(), cam: new T.PerspectiveCamera(40, view.w / view.h, 0.1, 1400), p: new T.Vector3(0, 8, 30), l: new T.Vector3(0, 1, 0), fov: 40, t: 0, cur: new T.Vector3(), slow: 0, ratio: Theatre.ratio(view.dpr), ball: new T.Mesh(), ring: new T.Mesh(), world: box({ excite: 0, exTarget: 0, t: 0 }), R: box({ capabilities: { maxTextureSize: view.lite ? 8192 : 16384 } }) }); t.size(view.w, view.h); return t;
 }
 /** Plays one scene through and hands over every displayed frame. `pages` collects what had to be loaded. */
 export async function play(t: any, sc: any, r: any, c: any, each: (s: Shown) => void, step = 1 / 60) {

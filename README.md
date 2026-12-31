@@ -27,21 +27,24 @@ Each division is its own four-team league: you and three AI managers.
 - **Draft:** six-round snake draft. Averages come from eight simulated preseason matches.
 - **Lineup:** five starters and one bench. Soccer: GK, DF, MF, FWD, FLEX. Football: QB, RB, WR, FLEX, DEF. Basketball: PG, SG, SF, PF, C.
 - **Season:** nine head-to-head weeks, then the top two play a final.
-- **Watch:** basketball has an animated half-court play diagram, quarter navigation and a final box score. Soccer and football play out in a 3D stadium: goals, saves and cards in soccer; touchdowns, big gains, sacks and turnovers in football. Points land on the fantasy team that owns each player.
-- **Stadium players:** 60,000-triangle models moved by motion capture. All 28 soccer athletes have their own portrait on the face; 13 have a body model of their own and 15 share one. Both football divisions use the same base mesh in club colours, with their own number, name and skin tone. Every footprint is planned from the player's whole path (`web/src/watch/steps.ts`), so feet stay planted, runs leave the ground between steps, and bodies lean into turns and stops. If the models can't load, the simpler code-sculpted players step in. `tools/characters` holds the pipeline.
-- **Filmed players (`clipgraph` branch):** soccer matches are played by film instead of models. Each athlete is a graph of short cut-out clips on an upright card on the 3D pitch, dyed in her club's colours. `tools/sprites` holds the pipeline; build with `VITE_PLAYERS=models` for the modelled players.
+- **Watch** uses clipgraphs in all four leagues. Soccer and both football divisions play on a 3D pitch with filmed players. Basketball draws ten filmed players on a half court and includes quarter navigation and a final box score. The simulation determines possession, movement targets, scores and fantasy points.
+- **Player footage** follows the pose routes in `web/src/watch/clipgraph.js`. Soccer has individual graphs built with `tools/sprites`. Each football division and basketball share movement clips within that division, tinted for home and away. Individual portraits and the men's scoring and passing highlights are separate assets. If a motion library fails to load the viewer reports an error.
 - **Between weeks:** cover absences, sign free agents, trade one for one. Each rival can sign one player a week.
 
 ## Adding a league
 
 1. Register a stable save key in `web/src/lib/registry.ts`. Keep the sport engine separate from the league key. For example, `football` and `gridiron` both use the American football simulator. Keep athlete IDs, club IDs and club names globally unique. The current schedule requires four clubs, four managers, five starters and one bench player.
-2. Supply clubs, player ratings, position slots and art. The two men’s leagues use original cover portraits and numbered uniform cards for the remaining players. Confirm every slot has enough eligible players for four teams.
+2. Supply clubs, player ratings, position slots and art. The three additional motion libraries come from 35 silent π-H3 green-screen takes. See [the motion pipeline](tools/team-graphs/README.md) for rebuilding and testing them.
+
+The two men’s leagues use original cover portraits and numbered uniform cards for the remaining players. Confirm every slot has enough eligible players for four teams.
 3. For a new game, implement a deterministic simulator in `sim/src`, dispatch in `simulate.ts`, and expose the same scoring weights to the rules screen and point breakdown. Connect a replay viewer to `Season.tsx`. Keep all scores independent of the visuals.
 4. Exercise the shared league tests, the new event reconciliation tests and the mobile flow. Preserve the existing keys when extending saved leagues.
 
 Basketball alternates possessions and models twos, threes, assists, defensive rebounds, blocks, steals, turnovers and overtime. It omits fouls, free throws, offensive rebounds and individual minutes. Shot positions illustrate the simulated actions. The default viewer uses a diagram.
 
 ## Men’s player media
+
+The three additional motion libraries come from 35 silent π-H3 green-screen takes. See [the motion pipeline](tools/team-graphs/README.md) for rebuilding and testing them.
 
 The two men’s leagues use 64 individual WebP portraits and thumbnails, 96 action photos and 88 silent π-H3 clips. Open Players and choose a player to switch between a portrait and a play. The eight defensive players have action stills. The 24 offensive players have a pass or run. Each basketball player has a layup and a three-pointer. These clips illustrate the simulation. The simulation determines the score.
 

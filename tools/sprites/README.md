@@ -112,7 +112,6 @@ from skating. Every clip is also set level, so that whoever is standing has her 
 
 `cut.py pack` puts what is already cut into the game again. `tools/realism` measures the result.
 
-## Switching back
+## Other leagues
 
-Build with `VITE_PLAYERS=models` for the modelled players. Football always uses them, and so does any match whose
-film cannot be loaded.
+The match viewer uses clipgraphs throughout. For football and basketball see [team-graphs](../team-graphs/README.md).

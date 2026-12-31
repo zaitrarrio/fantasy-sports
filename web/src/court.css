@@ -3,8 +3,9 @@
   gap: 10px;
   padding: 14px 18px 24px;
 }
-.court > svg {
+.court > canvas, .court > video {
   width: 100%;
+  object-fit: contain;
   max-height: 35vh;
   border-radius: 9px;
   background: #241711;
