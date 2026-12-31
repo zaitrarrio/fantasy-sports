@@ -23,6 +23,39 @@ import assert from "node:assert/strict";
     await click("Close");
     await click("Players");
     assert.equal(await p.locator("article").count(), 124);
+    for (const [name, views] of [
+      ["Marcus Cole", ["Pass"]],
+      ["Theo Knox", ["Run"]],
+      ["Omar Kane", ["In action"]],
+      ["Malik Hayes", ["Layup", "Three-pointer"]],
+    ]) {
+      await p.getByLabel("Search players").fill(name);
+      await p.locator(".portrait").click();
+      await p.waitForFunction(
+        () => document.querySelector(".studio")?.naturalWidth > 0,
+      );
+      for (const view of views) {
+        await click(view);
+        if (view === "In action") {
+          await p.waitForFunction(
+            () => document.querySelector(".player-stage img")?.naturalWidth > 0,
+          );
+        } else {
+          await p.waitForFunction(
+            () =>
+              document.querySelector(".player-stage video")?.currentTime > 0,
+          );
+          assert.equal(
+            await p
+              .locator(".player-stage video")
+              .evaluate((v) => v.videoWidth),
+            1024,
+          );
+        }
+      }
+      await click("Close");
+    }
+    await p.getByLabel("Search players").clear();
     await p.getByLabel("Sport", { exact: true }).selectOption("football");
     assert.equal(await p.locator("article").count(), 32);
     await p.getByLabel("Search players").fill("Voss");

@@ -1,3 +1,4 @@
+import { actionPhoto } from "./lib/portraits";
 import { FILMS, filmUrl } from "./lib/films";
 import { useEffect, useState } from "react";
 import type { Possession } from "../../sim/src/basketball";
@@ -157,6 +158,7 @@ export default function Court({
             ref={(v) => {
               if (v) v.playbackRate = speed;
             }}
+            poster={actionPhoto(p.shooter, act)}
             src={filmUrl(p.shooter, act)}
           />
         ) : (

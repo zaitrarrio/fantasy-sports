@@ -1,3 +1,4 @@
+import { PlayerMedia } from "./PlayerMedia";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -280,11 +281,15 @@ export function Hub({
       )}
       {a && league && (
         <Sheet label={a.fullName} onClose={() => select("")}>
-          <div className="face">
-            <img src={photo(selected)} alt="" />
-            <Close onClick={() => select("")} />
-            <h2>{a.fullName}</h2>
-          </div>
+          {a.league === "gridiron" || a.league === "basketball" ? (
+            <PlayerMedia key={a.id} id={selected} onClose={() => select("")} />
+          ) : (
+            <div className="face">
+              <img src={photo(selected)} alt="" />
+              <Close onClick={() => select("")} />
+              <h2>{a.fullName}</h2>
+            </div>
+          )}
           <div className="body solo">
             <b>
               {L.title(league)} · {a.club} · {L.pos(selected)} · #{a.number}

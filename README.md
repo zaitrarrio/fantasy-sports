@@ -41,7 +41,13 @@ Each division is its own four-team league: you and three AI managers.
 
 Basketball alternates possessions and models twos, threes, assists, defensive rebounds, blocks, steals, turnovers and overtime. It omits fouls, free throws, offensive rebounds and individual minutes. Shot positions illustrate the simulated actions. The default viewer uses a diagram.
 
-## Optional LTX Graph clips
+## Men’s player media
+
+The two men’s leagues use 64 individual WebP portraits and thumbnails, 96 action photos and 88 silent π-H3 clips. Open Players and choose a player to switch between a portrait and a play. The eight defensive players have action stills. The 24 offensive players have a pass or run. Each basketball player has a layup and a three-pointer. These clips illustrate the simulation. The simulation determines the score.
+
+The production recipe is in `tools/pi-shots.json`. Use the h3-orbit environment from fastvideo-ots revision c1cf37c with the π-H3 OrbitQuant W4A8 weights under `/workspace/weights`, FFmpeg on PATH and fastvideo_ots on PYTHONPATH. From a fresh working directory on the GPU host, copy in `tools/render-pi.py`, `tools/pi-shots.json` and the `web/public/refs` directory as `refs`. Run `python render-pi.py` to render missing clips under `out`. Each uses the matching JPEG as the starting frame, four steps, 1024 × 576 and 124 frames at 24 fps. The renderer records SHA-256 hashes in `out/checksums.txt`. Review each action, then run `node tools/import-pi.mjs PATH_TO_OUT` from the repository root to verify hashes and frame counts with ffprobe and replace the matching MP4s in `web/public/films`. Metadata lives in `web/src/lib/approved.json`. Keep credentials and model weights off the site.
+
+## Earlier LTX Graph experiment
 
 Use Node 24 to plan shots locally. The renderer uses the [FastVideo OTS](https://github.com/zaitrarrio/fastvideo-ots) Linux CUDA setup with its configured LTX Graph weights, FFmpeg and ffprobe. Set `FVD_OTS` to the absolute checkout path and `FV_WEIGHTS` to the mounted model directory on that machine. No GPU credentials belong in the browser or repository.
 
@@ -52,7 +58,7 @@ node tools/film-sports.mjs render grid-0-throw hoop-0-three
 node tools/film-sports.mjs approve grid-0-throw hoop-0-three
 ```
 
-Run `plan` without keys to list all 88 candidate shots. Rendering requires explicit keys and writes to `sports-takes/` or `FILM_WORK`. Approval verifies the 384×288, 81-frame, 16 fps profile, strips audio and writes MP4s to `web/public/films` plus metadata in `web/src/lib/approved.json`. Review the generated text-to-video takes for identity drift. Commit both outputs and rebuild. The manifest starts empty. The existing soccer and women’s football films remain available independently.
+Run `plan` without keys to list all 88 candidate shots. Rendering requires explicit keys and writes to `sports-takes/` or `FILM_WORK`. Approval verifies the 384×288, 81-frame, 16 fps profile, strips audio and writes MP4s to `web/public/films` plus metadata in `web/src/lib/approved.json`. Review the generated text-to-video takes for identity drift. Commit both outputs and rebuild. The production filenames are occupied, so use an isolated checkout for LTX experiments. The existing soccer and women’s football films remain available independently.
 
 ## Layout
 

@@ -1,3 +1,4 @@
+import { PlayerMedia } from "./PlayerMedia";
 import { useState } from "react";
 import * as L from "./lib/league.ts";
 import { bestFilm } from "./lib/films.ts";
@@ -14,7 +15,7 @@ export function Player({ l, id, set, onClose }: { l: L.League; id: string; set: 
   return (
     <Sheet onClose={onClose} label={a.fullName}>
       <div className={l.sport}>
-        <div className="face">{film ? <video src={film.src} style={{ objectPosition: `50% ${film.y}%` }} poster={photo(id)} autoPlay loop muted playsInline aria-label={`Film of ${a.fullName}`} /> : <img src={photo(id)} alt={`${a.fullName} in ${club.name} kit`} />}<span className="ill">{film ? "Generated film" : "Illustration"}</span><Close onClick={onClose} /><h2>{a.fullName}</h2></div>
+        {a.league === "gridiron" || a.league === "basketball" ? <PlayerMedia key={a.id} id={id} onClose={onClose} /> : (<div className="face">{film ? <video src={film.src} style={{ objectPosition: `50% ${film.y}%` }} poster={photo(id)} autoPlay loop muted playsInline aria-label={`Film of ${a.fullName}`} /> : <img src={photo(id)} alt={`${a.fullName} in ${club.name} kit`} />}<span className="ill">{film ? "Generated film" : "Illustration"}</span><Close onClick={onClose} /><h2>{a.fullName}</h2></div>)}
         <div className="body">
           <div><p style={{ fontSize: 18 }}>{a.hook}.</p><p className="dim">{L.pos(id)}, number {a.number}, {club.name}. {owner ? L.teamName(l, owner) : l.phase === "draft" ? "Available to draft" : "Free agent"}</p></div>
           {out && <p className="note">Out with a {out.reason.toLowerCase()} problem, back in week {out.until + 1}</p>}

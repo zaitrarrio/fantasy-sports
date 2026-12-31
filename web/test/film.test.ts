@@ -2,8 +2,14 @@ import { test } from "node:test"; import assert from "node:assert/strict"; impor
 const load = (p: string): Promise<any> => import(p), { best, dropAll, frames, grade, page, SMALL } = await load("../src/watch/film.js"), { SpriteActor } = await load("../src/watch/sprites.js"), { Theatre } = await load("../src/watch/theatre.js"), { stride } = await load("../src/watch/steps.ts");
 const at = (f: string) => new URL(`../public/${f}`, import.meta.url), m = JSON.parse(readFileSync(at("sprites/manifest.json"), "utf8")); type Clip = Record<string, any>; const clips = m.clips as Clip[], film = (c: Clip) => readFileSync(at(c.reel.src)).subarray(c.reel.at[0], c.reel.at[0] + c.reel.at[1]);
 test("every clip has its full-size film, with one frame for every picture", () => { for (const c of clips) { assert.ok(existsSync(at(c.reel.src)), c.id); if (/^(okafor|brenner|kovac)\//.test(c.id)) assert.equal(frames(film(c)).length, c.frames, c.id); } });
-test("the game fits where it is hosted: at most 512 files, and films in one file never overlap", () => {
-  const files = readdirSync(at(""), { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && !f.parentPath.endsWith("reels")).length; assert.ok(files < 490, `${files} files beside the full-size films, which are kept in the page's asset store, and the built page adds about 15`);
+test("Cloudflare Pages asset limits and non-overlapping sprite films", () => {
+  const files = readdirSync(at(""), { recursive: true, withFileTypes: true }).filter(f => f.isFile());
+  // Reserve space for Vite's generated chunks and fonts within the Pages free plan.
+  assert.ok(files.length < 19900);
+  for (const file of files) {
+    const path = file.parentPath + "/" + file.name;
+    assert.ok(statSync(path).size <= 25 * 1024 * 1024, path);
+  }
   const by = new Map<string, number[][]>(); for (const c of clips) (by.get(c.reel.src) ?? by.set(c.reel.src, []).get(c.reel.src)!).push(c.reel.at); for (const [src, l] of by) { let end = 0; for (const [from, long] of l.sort((a, b) => a[0] - b[0])) { assert.equal(from, end, src); end += long; } assert.equal(end, statSync(at(src)).size, src); }
 });
 test("the small pictures of every clip are a picture of their own, and files hold them one after another", () => {

@@ -60,3 +60,13 @@ dialog { border: 0; padding: 0; margin: auto; background: var(--bg); color: var(
 .crd { display: block; width: 34px; height: 48px; border-radius: 5px; margin-bottom: 8px; transform: rotate(-7deg); box-shadow: 0 3px 12px #000; background: #ffd21f; } .crd.red { background: #e3172b; }
 @media (max-width: 420px) { table { font-size: 14px; } th, td { padding-inline: 3px; } td { overflow-wrap: anywhere; } }
 .over .slow { max-width: 34ch; opacity: 0; animation: slow 0s 8s forwards; } @keyframes slow { to { opacity: 1; } }
+
+.player-stage { position: relative; aspect-ratio: 16/9; background: #15191f; }
+.player-stage img, .player-stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.player-stage .studio { background: radial-gradient(ellipse, #2c323e, #101216); }
+.player-stage .x { position:absolute; top:10px; right:10px; }
+.player-media h2, .player-media p { margin: 0 18px; }
+.player-media h2 { font-size: clamp(32px,8vw,48px); }
+.media-options { display:flex; gap:6px; padding:14px 18px; flex-wrap:wrap; }
+.media-options button { background:var(--raise2); padding:0 13px; font-size:13px; font-weight:700; border-radius:24px; min-height:40px; }
+.player-media .media-options button[aria-pressed=true] { background:var(--ember); color:var(--bg); }
