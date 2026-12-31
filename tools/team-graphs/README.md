@@ -30,4 +30,6 @@ python -m pilot.render --wide
 
 The first pass generates 27 silent clips. The second pass gives jumps and throws more headroom. Transfer the files, verify the list of hashes and run `python tools/team-graphs/pilot/pack.py /path/to/pilot-takes` locally. Check the contact sheets and per-shot JSON for edge contact before publishing. The selected clips meet at one ready pose for each player. Each row contains 24 sampled frames. Look at the complete takes before moving a release or catch marker.
 
-The viewer at `#motion` compares all nine actions. Replays select compatible actions from game state, so a possession need not use every take. Shared clips cover the remaining camera angles and transitions. Use `node --test test/kinematics.test.ts test/teamGraph.test.ts` in web to check the atlas dimensions, graph connectivity, dribble, release and foot placement.
+## Full roster
+
+The [season pipeline](season/README.md) supersedes the pilot. The viewer at `#motion` compares 22 actions for all 96 athletes. Replays select compatible actions from game state, so a possession need not use every take. Shared clips cover the remaining camera angles and transitions. Use `node --test test/kinematics.test.ts test/teamGraph.test.ts` in web to check the atlas dimensions, graph connectivity, dribble, release and foot placement.

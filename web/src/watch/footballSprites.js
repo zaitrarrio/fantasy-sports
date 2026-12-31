@@ -1,4 +1,13 @@
-import { take, runRows, actions, pilotCols } from "./personal.ts";
+import {
+  take,
+  inFilm,
+  releaseProgress,
+  runRows,
+  celebrate,
+  takeScale,
+  stripReader,
+  filmCols,
+} from "./personal.ts";
 import { athlete } from "./athlete.ts";
 import { plant, passFrame, at } from "./kinematics.ts";
 import * as T from "three";
@@ -74,7 +83,16 @@ export class FootballActor {
     this.team = textures.get(kit);
     this.steps = textures.get(kit.shirt);
     this.personal = personal(textures, player.id, kit);
-    this.pilot = personal(textures, player.id + "-pilot", kit);
+    const key = player.id + "-season",
+      image = textures.images.get(key);
+    this.season = image && stripReader(image, kit.shirt);
+    if (image) {
+      this.strip = new T.CanvasTexture(this.season(0));
+      this.strip.colorSpace = T.SRGBColorSpace;
+      this.strip.minFilter = T.LinearFilter;
+      this.strip.generateMipmaps = false;
+      textures.set(key, this.strip);
+    }
     this.card.material.map = this.team;
     this.card.material.needsUpdate = true;
     this.root.scale.setScalar(this.player.size);
@@ -83,6 +101,77 @@ export class FootballActor {
   afresh() {
     this.motion = null;
     this.sign = 1;
+  }
+  event(st, row, frame) {
+    const play = (name, u) => take(this.graph, name, u);
+    const { anim, at: t, plan, f } = st;
+    switch (anim) {
+      case ANIM.SPIKE:
+      case ANIM.JOY: {
+        const start = anim === ANIM.SPIKE ? 0.55 : 0;
+        if (t < start) return play("low", t / 1.1);
+        return play(
+          celebrate(this.seed, (f / 60 - t) * 10),
+          (t - start) / 1.94,
+        );
+      }
+      case ANIM.TACKLE:
+        return t < 1 ? play("contact", t) : play("recover", (t - 1) / 1.2);
+      case ANIM.FALL:
+        return play(
+          "recover",
+          t < 0.55
+            ? (t / 0.55) * 0.52
+            : 0.52 + (Math.max(0, t - 1.25) * 0.48) / 1.1,
+        );
+      case ANIM.CATCH:
+        return play("reach", t / 0.87);
+      case ANIM.PASS:
+        return play("action", releaseProgress(this.id, t / 1.2));
+      case ANIM.BLOCK:
+        return play("brace", Math.min(0.52, t / 0.7));
+      case ANIM.GUARD:
+        if (st.speed < 1.1) return play("shuffle", (t % 1.7) / 1.7);
+        break;
+    }
+    // Detect the strongest change of heading near a planted step, including on replay.
+    if (plan && anim === ANIM.RUN && st.speed > 1.1) {
+      if (this.path !== plan) {
+        this.path = plan;
+        this.cuts = [];
+        for (let i = 12; i < plan.vx.length - 12; i++) {
+          const x = plan.vx[i - 12],
+            z = plan.vz[i - 12],
+            u = plan.vx[i + 12],
+            v = plan.vz[i + 12];
+          if (Math.min(Math.hypot(x, z), Math.hypot(u, v)) < 1.55) continue;
+          const angle = Math.atan2(x * v - z * u, x * u + z * v);
+          if (Math.abs(angle) < 0.65) continue;
+          const prev = this.cuts.at(-1);
+          if (prev && i - prev.i < 36) {
+            if (Math.abs(angle) > Math.abs(prev.angle))
+              Object.assign(prev, { i, angle });
+          } else this.cuts.push({ i, angle });
+        }
+      }
+      const cut = this.cuts.find((c) => Math.abs(c.i - f) < 17);
+      if (cut)
+        return play(
+          st.has && Math.abs(cut.angle) > 1.9
+            ? "cross"
+            : cut.angle > 0
+              ? "right"
+              : "cut",
+          0.5 + (f - cut.i) / 34,
+        );
+    }
+    if (row === 0) return play("ready", frame / 15);
+    if (row >= 6 && row <= 8 && st.speed > 1)
+      return play(
+        st.has ? "carry" : row === 6 ? "drive" : row === 7 ? "burst" : "back",
+        frame / 29,
+      );
+    return null;
   }
   pose(st, dt, look, cam) {
     const dx = cam.position.x - this.root.position.x,
@@ -152,32 +241,26 @@ export class FootballActor {
       flip = this.sign;
     const line = runRows.indexOf(row);
     // Sample event takes by simulation time so the catch and release survive cuts.
-    const special =
-      this.pilot &&
-      (a === ANIM.CATCH
-        ? take(this.graph, "reach", st.at / 0.87)
-        : a === ANIM.PASS
-          ? take(this.graph, "action", ((st.at / 0.6) * 13) / 23)
-          : a === ANIM.BLOCK
-            ? take(this.graph, "brace", Math.min(0.52, st.at / 0.7))
-            : a === ANIM.GUARD && st.speed < 1.1
-              ? take(this.graph, "shuffle", (st.at % 1.7) / 1.7)
-              : row === 6 && st.speed > 1
-                ? take(this.graph, "drive", frame / 42)
-                : row === 7 && st.speed > 1
-                  ? take(this.graph, "burst", frame / 42)
-                  : row === 0
-                    ? take(this.graph, "ready", frame / 15)
-                    : null);
+    const special = this.season && this.event(st, row, frame);
+    this.card.scale.set(this.player.build, 1, 1);
     if (special) {
-      sheet = this.pilot;
-      row = special.row;
+      const image = this.season(special.row, flip < 0);
+      if (this.strip.image !== image) {
+        this.strip.image = image;
+        this.strip.needsUpdate = true;
+      }
+      sheet = this.strip;
+      row = 0;
       frame = special.frame;
-      ncols = pilotCols;
-      nrows = actions.length;
-      this.holding = !!st.has && a === ANIM.PASS && frame >= 3 && frame < 13;
+      ncols = filmCols;
+      nrows = 1;
+      this.holding =
+        inFilm(this.id, special) &&
+        (st.has || a === ANIM.CATCH || (a === ANIM.SPIKE && st.at < 0.55));
+      const scale = takeScale(this.id, special.row);
+      this.card.scale.set(this.player.build * scale, scale, 1);
       this.card.rotation.z = 0;
-      this.card.position.set(0, 1.055, 0);
+      this.card.position.set(0, 1.055 * scale, 0);
     } else if (stride !== null) {
       sheet = this.steps;
       frame = stride % 16;

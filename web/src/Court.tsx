@@ -100,9 +100,9 @@ export default function Court({
       clock.current += Math.min(0.1, (now - then) / 1000) * speed;
       then = now;
       const t = clock.current;
-      if (t < possessionSeconds)
+      if (t < possessionSeconds(p))
         draw.current!(canvas.current!.getContext("2d")!, t);
-      else if (film && t < possessionSeconds + film.secs) setHighlight(true);
+      else if (film && t < possessionSeconds(p) + film.secs) setHighlight(true);
       else {
         setHighlight(false);
         if (i === plays.length - 1) finish(true);

@@ -197,15 +197,28 @@ export async function loadMotion(division: Division) {
 }
 
 // Only saturated magenta fabric is dyed. Preserve the shadows in the cloth.
-export function kitAtlas(image: HTMLImageElement, colour: string) {
+export function kitAtlas(
+  image: HTMLImageElement,
+  colour: string,
+  top = 0,
+  band = image.height,
+  panel?: { width: number; mirror: boolean },
+) {
   const canvas = document.createElement("canvas");
   canvas.width = image.width;
-  canvas.height = image.height;
+  canvas.height = band;
   const ctx = canvas.getContext("2d")!;
-  ctx.drawImage(image, 0, 0);
-  const pixels = ctx.getImageData(0, 0, image.width, image.height);
+  ctx.drawImage(image, 0, top, image.width, band, 0, 0, image.width, band);
+  const pixels = ctx.getImageData(0, 0, image.width, band);
   const d = pixels.data;
   const rgb = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
+  if (panel)
+    jerseyInk(
+      pixels,
+      panel.width,
+      panel.mirror,
+      rgb[0] + rgb[1] + rgb[2] > 570,
+    );
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue;
     const red = d[i],
@@ -223,4 +236,70 @@ export function kitAtlas(image: HTMLImageElement, colour: string) {
   }
   ctx.putImageData(pixels, 0, 0);
   return canvas;
+}
+
+// Reverse only the ink inside the cloth when the camera mirrors a take.
+// Ignore exposed skin, shoes and shorts by requiring pink fabric on both sides.
+function jerseyInk(
+  { data, width, height }: ImageData,
+  cell: number,
+  mirror: boolean,
+  dark: boolean,
+) {
+  if (!mirror && !dark) return;
+  const fabric = (i: number) =>
+    data[i + 3] > 160 &&
+    data[i] - data[i + 1] > 50 &&
+    data[i + 2] - data[i + 1] > 22;
+  const cloth = [4, 8, 12, 16, 20, 24, 28];
+  for (let left = 0; left < width; left += cell) {
+    const marks: number[] = [];
+    let lo = cell,
+      hi = 0,
+      top = height,
+      bottom = 0;
+    for (let y = 22; y < height * 0.73; y++) {
+      for (let x = cell / 2 - 24; x <= cell / 2 + 24; x++) {
+        const i = 4 * (y * width + left + x);
+        if (
+          data[i + 3] < 180 ||
+          data[i + 1] < 90 ||
+          data[i + 2] < 100 ||
+          data[i + 1] < 0.55 * data[i]
+        )
+          continue;
+        if (
+          !cloth.some((d) => fabric(i - d)) ||
+          !cloth.some((d) => fabric(i + d))
+        )
+          continue;
+        marks.push(i);
+        lo = Math.min(lo, x);
+        hi = Math.max(hi, x);
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+      }
+    }
+    if (
+      marks.length < 12 ||
+      hi - lo > 26 ||
+      bottom - top > 22 ||
+      bottom - top < 5
+    )
+      continue;
+    const saved = marks.map((i) => [data[i], data[i + 1], data[i + 2]]);
+    for (const i of marks) {
+      const offset = cloth.find((d) => fabric(i - d))!;
+      data[i] = data[i - offset];
+      data[i + 1] = data[i - offset + 1];
+      data[i + 2] = data[i - offset + 2];
+    }
+    marks.forEach((i, k) => {
+      const x = ((i / 4) % width) - left;
+      const dst = mirror ? i + 4 * (lo + hi - 2 * x) : i;
+      if (!fabric(dst)) return;
+      for (let c = 0; c < 3; c++)
+        data[dst + c] = dark ? Math.max(32, 232 - saved[k][1]) : saved[k][c];
+    });
+  }
 }

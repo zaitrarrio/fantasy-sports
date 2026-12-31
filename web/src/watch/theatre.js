@@ -212,6 +212,13 @@ export class Theatre {
       const F = this.sc.frames[Math.min(this.sc.frames.length - 1, Math.round((seg.from + .3) * 60))], dx = D * 52.5 - F[0], dz = -F[2] * .9, n = Math.hypot(dx, dz) || 1, side = F[2] > 0 ? 1 : -1; p.set(F[0] - dx / n * 9 - dz / n * 1.5 * side * D, 3.1, F[2] - dz / n * 9 + dx / n * 1.5 * side * D); l.set(D * 51, 1.5, lerp(0, clamp(bz, -5, 5), .25)); f = 56; k = 4;
     }
     else if (seg.cam === 'behind') { if (seg.who !== undefined) { p.set(at[0] - D * 6.5, 2.5, at[1] + 2.4); l.set(at[0] + D * 3, 1.2, at[1]); f = tall ? 62 : 44; } else { const bz = this.soccerFilm ? this.drift(t, 2) : bz_; p.set(D * (this.soccerFilm ? 33.5 : 36), 2.6, bz * .4 + (this.soccerFilm ? 5 : 4)); l.set(D * 51, this.soccerFilm && tall ? 2.2 : 1.1, bz * (tall ? .32 : .55)); f = tall ? 56 : 34; } k = this.soccerFilm ? 4 : 6; }
+    else if (seg.cam === 'sideline' || seg.cam === 'endzone') {
+      const side = seg.cam === 'sideline', slide = (t-seg.from)*.68;
+      p.set(at[0]+D*(side ? 3-slide : 10), side ? 1.85 : 5.6, at[1]+(side ? 8 : 4-slide));
+      l.set(at[0]+D*.3, 1, at[1]);
+      f = tall ? 53 : side ? 31 : 35;
+      k = 11;
+    }
     else if (seg.cam === 'close') { const a = this.soccerFilm ? this.sc.frames[Math.min(this.sc.frames.length - 1, Math.round((seg.from + seg.to) * 30))][6 + seg.who * 11] + .8 - (t - seg.from) * .05 : L(6 + seg.who * 11) + (seg.replay ? .75 : .42 - (t - seg.from) * .16); const far = this.soccerFilm ? (tall ? 6.4 : 7) * (FAR.has(this.actors?.[seg.who]?.id) ? 1.8 : 1) : 4.3; p.set(at[0] + Math.cos(a) * far, this.soccerFilm ? 1.3 : 1.55, at[1] + Math.sin(a) * far); l.set(at[0], this.soccerFilm ? 1.02 : 1.12, at[1]); f = tall ? 48 : 36; k = this.soccerFilm ? 16 : 6; }
     else { const a = this.soccerFilm ? .72 + t * .035 : 1.25 + t * .07; const far = this.soccerFilm ? (tall ? 20 : 27) : 17; p.set(Math.cos(a) * far, this.soccerFilm ? (tall ? 6.5 : 8.5) : 3.4, Math.sin(a) * far); l.set(this.soccerFilm ? (tall ? -2 : -5) : 0, this.soccerFilm ? .5 : 1.5, this.soccerFilm ? (tall ? -2 : -4) : 0); f = tall ? (this.soccerFilm ? 52 : 62) : this.soccerFilm ? 33 : 44; k = 9; }
     const room = this.room?.get(seg); if (room > 1) f = Math.atan(Math.tan(f * Math.PI / 360) * room) * 360 / Math.PI;

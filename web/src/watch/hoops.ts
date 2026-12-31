@@ -9,12 +9,16 @@ import {
 } from "./teamGraph.ts";
 import {
   take,
+  inFilm,
+  releaseProgress,
+  celebrate,
+  stripReader,
   loadCastFilms,
   runRows,
   takeScale,
   shotProgress,
-  pilotWidth,
-  pilotHeight,
+  filmWidth,
+  filmHeight,
 } from "./personal.ts";
 import { athlete } from "./athlete.ts";
 import { arc, bounce, ease, plant } from "./kinematics.ts";
@@ -22,7 +26,9 @@ import { planSteps } from "./steps.ts";
 import { kitOf } from "./looks.ts";
 import { byId } from "../lib/league.ts";
 
-export const possessionSeconds = 3.25;
+export function possessionSeconds(p: Possession) {
+  return p.outcome === "two" || p.outcome === "three" ? 4.18 : 3.25;
+}
 type Team = { teamId: string; athletes: { athleteId: string }[] };
 type Context = CanvasRenderingContext2D;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -131,11 +137,15 @@ export async function basketball(home: Team, away: Team) {
     teams.flatMap((team) => team.athletes.map((a) => a.athleteId)),
   );
   const personal = new Map<string, HTMLCanvasElement>();
+  const strips = new Map<string, ReturnType<typeof stripReader>>();
   for (const [key, film] of films) {
     const homePlayer = home.athletes.some(
-      (a) => key === a.athleteId || key === a.athleteId + "-pilot",
+      (a) => key === a.athleteId || key === a.athleteId + "-season",
     );
-    personal.set(key, kitAtlas(film, colors[homePlayer ? 0 : 1]));
+    const colour = colors[homePlayer ? 0 : 1];
+    if (key.endsWith("-season"))
+      strips.set(key.slice(0, -7), stripReader(film, colour));
+    else personal.set(key, kitAtlas(film, colour));
   }
   const floor = arena(colors[0]);
   return function possession(p: Possession) {
@@ -217,6 +227,16 @@ export async function basketball(home: Team, away: Team) {
     return function draw(c: Context, t: number) {
       const dt = t - last;
       last = t;
+      // Once the shot falls, follow the scorer without revealing the edge of the court.
+      c.save();
+      if (p.outcome === "two" || p.outcome === "three") {
+        const zoom = 1 + 0.86 * ease((t - 2.58) / 0.52);
+        c.translate(
+          -Math.min(960 * (zoom - 1), Math.max(0, sx * zoom - 480)),
+          -Math.min(540 * (zoom - 1), Math.max(0, (sy - 70) * zoom - 270)),
+        );
+        c.scale(zoom, zoom);
+      }
       c.drawImage(floor, 0, 0);
 
       const release = 1.32 + (6 / 16) * 0.76;
@@ -297,6 +317,7 @@ export async function basketball(home: Team, away: Team) {
         oval(c, a.x, a.y, 31, 7, "#29180050");
         if (a.primary) oval(c, a.x, a.y, 39, 10, "#c4ff63", 4);
       }
+      let filmedBall = false;
       for (const {
         x,
         y,
@@ -313,36 +334,83 @@ export async function basketball(home: Team, away: Team) {
         c.save();
         c.translate(x, y - lift);
         const line = runRows.indexOf(cell.row);
-        const sheet = line >= 0 ? personal.get(id) : undefined;
-        const pilot = personal.get(id + "-pilot");
+
+        const season = strips.get(id);
         const clip =
-          pilot &&
-          (primary && shot && t >= 1.03 && t < 2.19
-            ? take(player.graph, "action", shotProgress(t, release))
-            : id === p.helper && t < 0.6
-              ? take(player.graph, "reach", t / 0.6)
-              : id === p.defender && shot && t > 1.23 && t < 2.27
-                ? take(player.graph, "rise", (t - 1.23) / 1.04)
-                : id === p.defender && !shot && t < 1.9
-                  ? take(player.graph, "shuffle", t / 1.9)
-                  : primary && !shot && t > 0.92 && t < 1.95
-                    ? take(player.graph, "cut", (t - 0.92) / 1.03)
-                    : cell.row === 0
-                      ? take(player.graph, "ready", cell.frame / 15)
-                      : cell.row === 4
-                        ? take(player.graph, "brace", 0.28 + cell.frame / 42)
-                        : null);
-        const showPilot = !!clip && !sheet;
-        if (showPilot) {
+          season &&
+          (() => {
+            const graph = player.graph;
+            if (primary) {
+              if (t >= 2.58 && (p.outcome === "two" || p.outcome === "three"))
+                return take(
+                  graph,
+                  celebrate(player.phase, p.seconds + p.period),
+                  (t - 2.58) / 1.56,
+                );
+              if (shot && t >= 1.03 && t < 2.19)
+                return take(
+                  graph,
+                  "action",
+                  releaseProgress(id, shotProgress(t, release)),
+                );
+              if (!shot && t >= 1 && t < 2.15)
+                return take(
+                  graph,
+                  p.angle > 0 ? "right" : "cut",
+                  (t - 1) / 1.15,
+                );
+              if (t < 1.03)
+                return take(
+                  graph,
+                  p.helper ? "reach" : p.distance === 2 ? "cross" : "carry",
+                  t / 1.03,
+                );
+              if (!shot && t >= 2.15)
+                return take(graph, "recover", (t - 2.15) / 1.4);
+            }
+            if (id === p.helper && t < 0.6)
+              return take(graph, "brace", t / 0.6);
+            if (id === p.defender) {
+              if (shot && t > 1.23 && t < 2.27)
+                return take(graph, "rise", (t - 1.23) / 1.04);
+              if (!shot && t < 1.9)
+                return take(
+                  graph,
+                  p.outcome === "steal" ? "contact" : "shuffle",
+                  t / 1.9,
+                );
+            }
+            if (id === p.rebound && t > 2.45)
+              return take(
+                graph,
+                p.outcome === "block" ? "low" : "reach",
+                (t - 2.45) / 1.15,
+              );
+            if (cell.row === 0) return take(graph, "ready", cell.frame / 15);
+            if (cell.row === 4)
+              return take(graph, "brace", 0.28 + cell.frame / 42);
+            if (cell.row === 8) return take(graph, "back", cell.frame / 28);
+            return null;
+          })();
+        const showFilm = !!clip;
+        const sheet = !clip && line >= 0 ? personal.get(id) : undefined;
+        if (showFilm) {
+          if (
+            inFilm(id, clip) &&
+            ((primary && (!shot || t < release)) ||
+              (id === p.defender && p.outcome === "steal" && t > 1) ||
+              (id === p.rebound && t > 2.6))
+          )
+            filmedBall = true;
           if (clip.row === 6 || clip.row === 8) c.translate(0, lift);
           const scale = takeScale(id, clip.row);
           c.scale(scale, scale);
         }
         c.scale(offense || sheet ? 1 : -1, 1);
         const w = ((h * width) / height) * player.build;
-        const sw = sheet ? 108 : showPilot ? pilotWidth : width,
-          sh = sheet ? 126 : showPilot ? pilotHeight : height;
-        if (stride !== null)
+        const sw = sheet ? 108 : showFilm ? filmWidth : width,
+          sh = sheet ? 126 : showFilm ? filmHeight : height;
+        if (!clip && stride !== null)
           c.drawImage(
             strides[side],
             (stride % 16) * 144,
@@ -356,9 +424,9 @@ export async function basketball(home: Team, away: Team) {
           );
         else
           c.drawImage(
-            sheet ?? (showPilot ? pilot! : kits[side]),
-            (showPilot ? clip!.frame : cell.frame) * sw,
-            (sheet ? line : clip ? clip.row : cell.row) * sh,
+            sheet ?? (showFilm ? season!(clip!.row, !offense) : kits[side]),
+            (showFilm ? clip!.frame : cell.frame) * sw,
+            (sheet ? line : clip ? 0 : cell.row) * sh,
             sw,
             sh,
             -w / 2,
@@ -375,18 +443,23 @@ export async function basketball(home: Team, away: Team) {
           c.fillText(String(byId.get(id)?.number ?? ""), x, y + 24);
         }
       }
+      if (filmedBall) {
+        c.restore();
+        return;
+      }
       const hero = actors.find((a) => a.primary)!;
       const cell = hero.cell;
-      const ownShot =
-        personal.has(p.shooter + "-pilot") && shot && t >= 1.03 && t < release;
+      const ownShot = strips.has(p.shooter) && shot && t >= 1.03 && t < release;
       if (
         shot &&
         t < release &&
         !ownShot &&
         ((cell.row === 9 && cell.frame >= 2) ||
           (cell.row === 10 && cell.frame < 6))
-      )
+      ) {
+        c.restore();
         return;
+      }
       const hand = hero.h * 0.51;
       const period = 0.49;
       let x = hero.x + hero.h * 0.18,
@@ -396,7 +469,13 @@ export async function basketball(home: Team, away: Team) {
           bounce(t / period, period, (hand - 10) / hero.scale) * (hand - 10);
       const passer = actors.find((a) => a.id === p.helper);
       const rebound = actors.find((a) => a.id === loose?.id);
-      if (ownShot && shotProgress(t, release) * 23 >= 0.5) return;
+      if (ownShot) {
+        const gather = ease((t - 1.03) / (release - 1.03));
+        x = mix(x, sx + 22, gather);
+        y = mix(sy - hand, sy - hero.h * 1.12, gather);
+      } else if (!passer && p.distance === 2 && t < 1) {
+        x -= hero.h * 0.36 * Math.sin(Math.PI * t) ** 2;
+      }
       if (passer && t < 0.49) {
         const u = t / 0.49;
         x = mix(passer.x + 18, x, u);
@@ -449,6 +528,7 @@ export async function basketball(home: Team, away: Team) {
       oval(c, x, y, 11, 11, "#56200e");
       oval(c, x, y, 9, 9, "#ee742d");
       oval(c, x, y, 4, 9, "#762708", 1.6);
+      c.restore();
     };
   };
 }

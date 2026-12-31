@@ -112,28 +112,73 @@ for (const group of ["grid", "women", "hoop"])
   );
 
 import {
-  pilotIds,
+  castIds,
   actions,
   take,
-  pilotCols,
-  pilotHeight,
-  pilotWidth,
+  filmCols,
+  filmHeight,
+  filmWidth,
 } from "../src/watch/personal.ts";
-test("All pilot events route through the athlete's ready pose and address the correct sheet", () => {
-  for (const id of pilotIds) {
+test("All individual events route through the athlete's ready pose and address the correct sheet", () => {
+  assert.equal(castIds.length, 96);
+  assert.equal(actions.length, 22);
+  for (const id of castIds) {
     const { graph } = athlete(
       id,
-      id === "grid-0" ? "grid" : id === "rose" ? "women" : "hoop",
+      id.startsWith("grid-")
+        ? "grid"
+        : id.startsWith("hoop-")
+          ? "hoop"
+          : "women",
     );
-    const data = asset("pilot/" + id + ".webp");
-    assert.equal(data.readUIntLE(24, 3) + 1, pilotCols * pilotWidth);
-    assert.equal(data.readUIntLE(27, 3) + 1, pilotHeight * actions.length);
+    const data = asset("season/" + id + ".webp");
+    assert.equal(data.readUIntLE(24, 3) + 1, filmCols * filmWidth);
+    assert.equal(data.readUIntLE(27, 3) + 1, filmHeight * actions.length);
     for (const [row, name] of actions.entries()) {
-      const c = graph.clips.find((c) => c.id === id + "/pilot/" + name)!;
+      const c = graph.clips.find((c) => c.id === id + "/season/" + name)!;
       assert.equal(c.in, "ready");
       assert.equal(c.out, "ready");
       assert.deepEqual(take(graph, name, 0), { row, frame: 0 });
-      assert.deepEqual(take(graph, name, 1), { row, frame: 23 });
+      assert.deepEqual(take(graph, name, 1), { row, frame: filmCols - 1 });
     }
   }
+});
+
+import {
+  inFilm,
+  releaseProgress,
+  celebrate,
+  celebrations,
+  durations,
+} from "../src/watch/personal.ts";
+import { props, scales } from "../src/watch/calibration.ts";
+test("The season manifest and calibration match every eligible athlete", () => {
+  const expected = athletes
+    .filter((a) => a.league !== "soccer" && a.club)
+    .map((a) => a.id)
+    .sort();
+  assert.deepEqual([...castIds].sort(), expected);
+  assert.deepEqual(Object.keys(props).sort(), expected);
+  assert.equal(durations.length, actions.length);
+  for (const id of expected) {
+    assert.equal(scales[id].length, actions.length);
+    assert.ok(scales[id].every((s) => s >= 0.95 && s < 2));
+    for (const mask of Object.values(props[id])) {
+      assert.ok(Number.isInteger(mask) && mask >= 0 && mask < 2 ** filmCols);
+      assert.equal(mask & 1, 0);
+      assert.equal(mask >>> (filmCols - 1), 0);
+    }
+    const row = actions.indexOf("action");
+    assert.equal(releaseProgress(id, 0), 0);
+    assert.equal(releaseProgress(id, 1), 1);
+    const frame = Math.round(releaseProgress(id, 0.5) * (filmCols - 1) + 1e-8);
+    assert.equal(inFilm(id, { row, frame }), false);
+    if (props[id][row])
+      assert.equal(inFilm(id, { row, frame: frame - 1 }), true);
+  }
+});
+test("Celebrations vary across scoring events and replay deterministically", () => {
+  const clips = Array.from({ length: 6 }, (_, i) => celebrate(0.82, i));
+  assert.deepEqual(new Set(clips), new Set(celebrations));
+  for (let i = 0; i < 6; i++) assert.equal(celebrate(0.82, i), clips[i]);
 });

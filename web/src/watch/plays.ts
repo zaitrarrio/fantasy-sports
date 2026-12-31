@@ -11,7 +11,7 @@ import { advance, hop, lob, RADIUS, roll, rolled, type Flight, type V3 } from ".
 export const N = 22, FRAME = 3 + N * 11, FPS = 60;
 const A = { RUN: 0, KICK: 1, SLIDE: 2, DIVE: 3, FALL: 4, HEAD: 5, JOY: 6, THROW: 7, HOLD: 8, GUARD: 9, SAD: 10, CATCH: 11, STANCE: 12, BLOCK: 13, PASS: 14, CARD: 15, KNEES: 16, SPIKE: 17, TACKLE: 18, SAVE: 19 };
 const HX = 52.5, YD = 0.9144, GOAL = 50 * YD;
-export type Cam = "wide" | "goal" | "close" | "behind" | "orbit";
+export type Cam = "wide" | "goal" | "close" | "behind" | "orbit" | "sideline" | "endzone";
 export interface Seg { from: number; to: number; rate: number; cam: Cam; who?: number; replay?: boolean; /** a filmed cutaway instead of the 3D view */ film?: { src: string; know: number } }
 export interface Scene { frames: Float32Array[]; segs: Seg[]; /** second at which the outcome is known */ hit: number; dir: number; sounds: [number, "kick" | "whistle" | "cheer" | "groan" | "net" | "hit"][]; net?: [number, number, number]; /** where every foot lands, per player; null for players who are off the field */ plans?: (Plan | null)[]; /** seconds at which somebody touches the ball */ touches?: number[] }
 type Pt = [number, number];
@@ -387,7 +387,12 @@ function* footballScene(h: Highlight, r: MatchReel, c: Cast, seed: string): Step
     chase([RB, wide[1], TE].filter((x) => x !== loser), tr, pick + 0.3, -1.8); if (!h.touchdown) finish(D, te, [sx, spot[1]], wide[1] === loser ? wide[2] : wide[1]); if (h.touchdown) { drop(tr, te); calm = te - 0.2; } hit = h.touchdown ? te : pick; end = te + 4.2; focus = D; sounds.push([pick + 0.1, "cheer"]);
     segs = [L(te + 0.8), ...(h.touchdown ? [{ from: te + 0.9, to: te + 3.7, rate: 1, cam: "close" as Cam, who: D }] : []), { from: tc - 0.8, to: pick + 0.7, rate: 0.42, cam: "close", who: fum ? loser! : D, replay: true }];
   }
-  void focus; return { frames: yield* bake(cast, ball, end, dir), segs, hit, dir, sounds };
+  // Track the carrier through contact and the first steps of recovery.
+  if (!h.touchdown && (h.kind==="run" || h.kind==="catch")) {
+    segs.push({from:Math.max(.2,hit-.78), to:Math.min(end,hit+2.38),
+      rate:.83, cam:h.kind==="run"?"sideline":"endzone",who:focus,replay:true});
+  }
+  return { frames: yield* bake(cast, ball, end, dir), segs, hit, dir, sounds };
 }
 /** What the feet are doing during each action: off the ground, braced apart, striking the ball, or simply walking and running. */
 const footing = (a: number) => ([A.SLIDE, A.DIVE, A.FALL, A.HEAD, A.TACKLE, A.KNEES, A.SPIKE].includes(a) ? "free" : [A.GUARD, A.STANCE, A.BLOCK].includes(a) ? "wide" : a === A.KICK ? "kick" : "walk");

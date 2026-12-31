@@ -28,7 +28,7 @@ Each division is its own four-team league: you and three AI managers.
 - **Lineup:** five starters and one bench. Soccer: GK, DF, MF, FWD, FLEX. Football: QB, RB, WR, FLEX, DEF. Basketball: PG, SG, SF, PF, C.
 - **Season:** nine head-to-head weeks, then the top two play a final.
 - **Watch** uses clipgraphs in all four leagues. Soccer and both football divisions play on a 3D pitch with filmed players. Basketball draws ten filmed players on a half court and includes quarter navigation and a final box score. The simulation determines possession, movement targets, scores and fantasy points.
-- **Player footage** follows the pose routes in `web/src/watch/clipgraph.js`. Soccer has individual graphs built with `tools/sprites`. The other three leagues share base footage, with per-athlete timing, numbered run sheets and nine additional personal takes each for Marcus Cole, Marisol Rose and Malik Hayes. Open [Player movement](https://fantasy-sports.pages.dev/#motion) to review the pilot. The profile and highlight films are separate assets.
+- **Player footage** follows the pose routes in `web/src/watch/clipgraph.js`. Soccer has individual graphs built with `tools/sprites`. The two American football divisions and men’s basketball have 22 personal motions per athlete across 96 players, including six celebrations. Sustained running uses calibrated shared strides and numbered run sheets. See the [production notes](tools/team-graphs/season/README.md). Open [Player movement](https://fantasy-sports.pages.dev/#motion) to compare any three across divisions. The profile and highlight films are separate assets.
 - **Between weeks:** cover absences, sign free agents, trade one for one. Each rival can sign one player a week.
 
 ## Adding a league

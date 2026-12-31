@@ -1,0 +1,674 @@
+[
+  {
+    "id": "marlowe",
+    "number": 8,
+    "fullName": "June Marlowe",
+    "position": "QB",
+    "league": "football"
+  },
+  {
+    "id": "lumen",
+    "number": 13,
+    "fullName": "Noor Lumen",
+    "position": "FLEX",
+    "league": "football"
+  },
+  {
+    "id": "voss",
+    "number": 17,
+    "fullName": "Tessa Voss",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "hale",
+    "number": 19,
+    "fullName": "Wren Hale",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "rose",
+    "number": 33,
+    "fullName": "Marisol Rose",
+    "position": "RB",
+    "league": "football"
+  },
+  {
+    "id": "calder",
+    "number": 54,
+    "fullName": "Ines Calder",
+    "position": "LB",
+    "league": "football"
+  },
+  {
+    "id": "stone",
+    "number": 88,
+    "fullName": "Petra Stone",
+    "position": "TE",
+    "league": "football"
+  },
+  {
+    "id": "ferro",
+    "number": 97,
+    "fullName": "Lia Ferro",
+    "position": "DL",
+    "league": "football"
+  },
+  {
+    "id": "fabre",
+    "number": 7,
+    "fullName": "Odette Fabre",
+    "position": "QB",
+    "league": "football"
+  },
+  {
+    "id": "kade",
+    "number": 11,
+    "fullName": "Veda Kade",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "marek",
+    "number": 18,
+    "fullName": "Ilsa Marek",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "quill",
+    "number": 21,
+    "fullName": "Fern Quill",
+    "position": "FLEX",
+    "league": "football"
+  },
+  {
+    "id": "tam",
+    "number": 22,
+    "fullName": "Mina Tam",
+    "position": "RB",
+    "league": "football"
+  },
+  {
+    "id": "halvorsen",
+    "number": 51,
+    "fullName": "Astrid Halvorsen",
+    "position": "LB",
+    "league": "football"
+  },
+  {
+    "id": "brandt",
+    "number": 86,
+    "fullName": "Greta Brandt",
+    "position": "TE",
+    "league": "football"
+  },
+  {
+    "id": "petrova",
+    "number": 95,
+    "fullName": "Zoya Petrova",
+    "position": "DL",
+    "league": "football"
+  },
+  {
+    "id": "ando",
+    "number": 6,
+    "fullName": "Rin Ando",
+    "position": "QB",
+    "league": "football"
+  },
+  {
+    "id": "hamada",
+    "number": 14,
+    "fullName": "Ren Hamada",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "sable",
+    "number": 15,
+    "fullName": "Romy Sable",
+    "position": "FLEX",
+    "league": "football"
+  },
+  {
+    "id": "lindqvist",
+    "number": 24,
+    "fullName": "Elin Lindqvist",
+    "position": "RB",
+    "league": "football"
+  },
+  {
+    "id": "rue",
+    "number": 52,
+    "fullName": "Calla Rue",
+    "position": "LB",
+    "league": "football"
+  },
+  {
+    "id": "park",
+    "number": 80,
+    "fullName": "Hana Park",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "weil",
+    "number": 84,
+    "fullName": "Maren Weil",
+    "position": "TE",
+    "league": "football"
+  },
+  {
+    "id": "okonkwo",
+    "number": 93,
+    "fullName": "Adaeze Okonkwo",
+    "position": "DL",
+    "league": "football"
+  },
+  {
+    "id": "osei",
+    "number": 9,
+    "fullName": "Efua Osei",
+    "position": "QB",
+    "league": "football"
+  },
+  {
+    "id": "kowalski",
+    "number": 13,
+    "fullName": "Zofia Kowalski",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "dube",
+    "number": 26,
+    "fullName": "Naledi Dube",
+    "position": "RB",
+    "league": "football"
+  },
+  {
+    "id": "moreau",
+    "number": 28,
+    "fullName": "Camille Moreau",
+    "position": "FLEX",
+    "league": "football"
+  },
+  {
+    "id": "richter",
+    "number": 58,
+    "fullName": "Lena Richter",
+    "position": "LB",
+    "league": "football"
+  },
+  {
+    "id": "anand",
+    "number": 81,
+    "fullName": "Priya Anand",
+    "position": "WR",
+    "league": "football"
+  },
+  {
+    "id": "harlow",
+    "number": 85,
+    "fullName": "Evelyn Harlow",
+    "position": "TE",
+    "league": "football"
+  },
+  {
+    "id": "marsh",
+    "number": 91,
+    "fullName": "Harriet Marsh",
+    "position": "DL",
+    "league": "football"
+  },
+  {
+    "id": "grid-0",
+    "number": 12,
+    "fullName": "Marcus Cole",
+    "position": "QB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-1",
+    "number": 24,
+    "fullName": "Theo Knox",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-2",
+    "number": 88,
+    "fullName": "Devin Holt",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-3",
+    "number": 81,
+    "fullName": "Grant Webb",
+    "position": "TE",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-4",
+    "number": 54,
+    "fullName": "Omar Kane",
+    "position": "LB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-5",
+    "number": 91,
+    "fullName": "Miles Boone",
+    "position": "DL",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-6",
+    "number": 16,
+    "fullName": "Felix Hart",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-7",
+    "number": 31,
+    "fullName": "Dante Ross",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-8",
+    "number": 12,
+    "fullName": "Adrian Bell",
+    "position": "QB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-9",
+    "number": 24,
+    "fullName": "Curtis Lane",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-10",
+    "number": 88,
+    "fullName": "Jalen Dean",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-11",
+    "number": 81,
+    "fullName": "Jonah West",
+    "position": "TE",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-12",
+    "number": 54,
+    "fullName": "Nico Wade",
+    "position": "LB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-13",
+    "number": 91,
+    "fullName": "Dominic King",
+    "position": "DL",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-14",
+    "number": 16,
+    "fullName": "Isaiah Hyde",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-15",
+    "number": 31,
+    "fullName": "Blake Avery",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-16",
+    "number": 12,
+    "fullName": "Caleb Moss",
+    "position": "QB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-17",
+    "number": 24,
+    "fullName": "Mason Ellis",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-18",
+    "number": 88,
+    "fullName": "Kai Silva",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-19",
+    "number": 81,
+    "fullName": "Andre Banks",
+    "position": "TE",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-20",
+    "number": 54,
+    "fullName": "Noah Nash",
+    "position": "LB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-21",
+    "number": 91,
+    "fullName": "Darius Parks",
+    "position": "DL",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-22",
+    "number": 16,
+    "fullName": "Sean Wynn",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-23",
+    "number": 31,
+    "fullName": "Ty Jordan",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-24",
+    "number": 12,
+    "fullName": "Julian Cruz",
+    "position": "QB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-25",
+    "number": 24,
+    "fullName": "Reese Perry",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-26",
+    "number": 88,
+    "fullName": "Jordan Young",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-27",
+    "number": 81,
+    "fullName": "Isaac Long",
+    "position": "TE",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-28",
+    "number": 54,
+    "fullName": "Logan Dunn",
+    "position": "LB",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-29",
+    "number": 91,
+    "fullName": "Eli Brooks",
+    "position": "DL",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-30",
+    "number": 16,
+    "fullName": "Bryce Hall",
+    "position": "WR",
+    "league": "gridiron"
+  },
+  {
+    "id": "grid-31",
+    "number": 31,
+    "fullName": "Cole Rivers",
+    "position": "RB",
+    "league": "gridiron"
+  },
+  {
+    "id": "hoop-0",
+    "number": 3,
+    "fullName": "Malik Hayes",
+    "position": "PG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-1",
+    "number": 11,
+    "fullName": "Diego Marin",
+    "position": "SG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-2",
+    "number": 23,
+    "fullName": "Dorian Miles",
+    "position": "SF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-3",
+    "number": 32,
+    "fullName": "Idris Reed",
+    "position": "PF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-4",
+    "number": 55,
+    "fullName": "Jonas Bauer",
+    "position": "C",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-5",
+    "number": 7,
+    "fullName": "Cameron Vale",
+    "position": "C",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-6",
+    "number": 22,
+    "fullName": "Eric Nolan",
+    "position": "PG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-7",
+    "number": 44,
+    "fullName": "Viktor Petrov",
+    "position": "SG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-8",
+    "number": 3,
+    "fullName": "Luc Morel",
+    "position": "PG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-9",
+    "number": 11,
+    "fullName": "Miles Bishop",
+    "position": "SG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-10",
+    "number": 23,
+    "fullName": "Jesse Ford",
+    "position": "SF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-11",
+    "number": 32,
+    "fullName": "Hugo Costa",
+    "position": "PF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-12",
+    "number": 55,
+    "fullName": "Tomas Novak",
+    "position": "C",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-13",
+    "number": 7,
+    "fullName": "Aaron Price",
+    "position": "PG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-14",
+    "number": 22,
+    "fullName": "Oscar James",
+    "position": "SG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-15",
+    "number": 44,
+    "fullName": "Lionel Scott",
+    "position": "SF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-16",
+    "number": 3,
+    "fullName": "Zion Fields",
+    "position": "PG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-17",
+    "number": 11,
+    "fullName": "Drew Porter",
+    "position": "SG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-18",
+    "number": 23,
+    "fullName": "Robin Chen",
+    "position": "SF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-19",
+    "number": 32,
+    "fullName": "Bruno Alves",
+    "position": "PF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-20",
+    "number": 55,
+    "fullName": "Andre Foster",
+    "position": "C",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-21",
+    "number": 7,
+    "fullName": "Corey Grant",
+    "position": "SG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-22",
+    "number": 22,
+    "fullName": "Leon Ellis",
+    "position": "SF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-23",
+    "number": 44,
+    "fullName": "Amir Knight",
+    "position": "PF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-24",
+    "number": 3,
+    "fullName": "Ezra Davis",
+    "position": "PG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-25",
+    "number": 11,
+    "fullName": "Jamal Ellis",
+    "position": "SG",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-26",
+    "number": 23,
+    "fullName": "Ari Brooks",
+    "position": "SF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-27",
+    "number": 32,
+    "fullName": "Troy Gray",
+    "position": "PF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-28",
+    "number": 55,
+    "fullName": "Luca Ricci",
+    "position": "C",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-29",
+    "number": 7,
+    "fullName": "Jay Finch",
+    "position": "SF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-30",
+    "number": 22,
+    "fullName": "Kofi Mensah",
+    "position": "PF",
+    "league": "basketball"
+  },
+  {
+    "id": "hoop-31",
+    "number": 44,
+    "fullName": "Ivan Markovic",
+    "position": "C",
+    "league": "basketball"
+  }
+]
