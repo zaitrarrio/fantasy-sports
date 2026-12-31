@@ -4,4 +4,9 @@ import "./styles.css";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+if (location.hash === "#motion")
+  void import("./MotionReview").then(({ default: Review }) =>
+    root.render(<Review />),
+  );
+else root.render(<App />);

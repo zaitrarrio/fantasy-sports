@@ -1,0 +1,140 @@
+.motion-review nav {
+  position: static;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.motion-review {
+  width: min(1100px, 96%);
+  margin: auto;
+  padding: 22px 0 40px;
+}
+.motion-review > header,
+.motion-review nav,
+.review-controls,
+.motion-review footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.motion-review > header {
+  justify-content: space-between;
+  margin-bottom: 24px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.motion-review a {
+  color: #bcfa55;
+  text-decoration: none;
+  font-weight: 700;
+}
+.motion-review p,
+.motion-review small,
+.motion-review header span {
+  color: #b5bfcb;
+  font-size: 14px;
+}
+.motion-review p {
+  margin: 9px 0 20px;
+}
+.motion-review button {
+  background: #21272e;
+  border: 1px solid #ffffff16;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 10px;
+  min-height: 40px;
+  border-radius: 30px;
+  color: white;
+}
+.motion-review button:hover {
+  border-color: #bcfa55;
+}
+.motion-review button[aria-pressed="true"],
+.review-controls button:first-child {
+  background: #bcfa55;
+  color: #0b1109;
+}
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.motion-review article {
+  background: #171c22;
+  border: 1px solid #ffffff18;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.motion-review article header,
+.motion-review footer {
+  padding: 14px 18px;
+}
+.motion-review h2 {
+  margin-top: 6px;
+}
+.motion-review footer img {
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.motion-review small {
+  display: block;
+  font-size: 12px;
+}
+.review-stage {
+  background:
+    radial-gradient(ellipse 29% 4% at 50% 95%, #0c141bb0, transparent),
+    linear-gradient(#2b3744, #6d8294 76%, #38474f 76%, #4e5e66);
+  text-align: center;
+}
+.review-stage canvas {
+  width: 100%;
+  max-width: 260px;
+  display: block;
+  margin: auto;
+}
+.review-controls input {
+  flex: 1;
+  accent-color: #bcfa55;
+  cursor: pointer;
+}
+.review-controls span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 620px) {
+  .motion-review nav {
+    gap: 6px;
+  }
+  .motion-review button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .review-grid {
+    gap: 4px;
+  }
+  .motion-review article header,
+  .motion-review footer {
+    padding: 10px 6px;
+  }
+  .motion-review article h2 {
+    font-size: 17px;
+    min-height: 38px;
+  }
+  .motion-review article header span,
+  .motion-review footer,
+  .motion-review small {
+    font-size: 10px;
+  }
+  .review-controls input {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .motion-review article {
+    border-radius: 9px;
+  }
+}

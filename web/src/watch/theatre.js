@@ -2,6 +2,7 @@
 import * as T from 'three';
 import { GEO, ANIM } from './body.js';
 import { FootballActor, footballKits } from './footballSprites.js';
+import { loadCastFilms } from "./personal.ts";
 import { loadMotion } from './teamGraph.ts';
 import { SpriteActor, LEAD, casting, library, clipOf, offBy, reaches, soon } from './sprites.js';
 import { during, trips } from './moves.ts';
@@ -53,8 +54,11 @@ export class Theatre {
     if (this.soccerFilm) return this.stock(cast, progress, reel);
     this.motion ??= await loadMotion(reel.sport === 'gridiron' ? 'grid' : 'women');
     if (this.dead) return false;
+    progress(.65);
+    this.images=await loadCastFilms(cast.ids);
+    if(this.dead)return false;
     progress(.85);
-    this.actors ||= Array.from({ length: 22 }, () => new FootballActor(this.scene, this.motion.graph));
+    this.actors ||= Array.from({ length: 22 }, () => new FootballActor(this.scene, this.motion));
     return true;
   }
   /** Filmed players: put everyone in her kit and load the film for the first moment. */
@@ -161,7 +165,7 @@ export class Theatre {
   }
   setMatch(reel, cast) { if (!this.soccerFilm) this.dressed(reel, cast); }
   dressed(reel, cast) {
-    this.kits = [kitOf(reel.clubs[0], false), kitOf(reel.clubs[1], true)]; this.world.setKits(...this.kits); if (this.fb) this.set = footballKits(this.motion.image, this.kits, this.set); let n = 0;
+    this.kits = [kitOf(reel.clubs[0], false), kitOf(reel.clubs[1], true)]; this.world.setKits(...this.kits); if (this.fb) this.set = footballKits(this.motion.image, this.kits, this.set, this.images,this.motion.steps); let n = 0;
     this.actors.forEach((a, i) => { const id = cast.ids[i], kit = this.kits[i < 11 ? 0 : 1]; if (id) a.dress({ id, ...shirtOf(id), gk: pos(id) === 'GK', seed: hash(id), look: lookOf(id), big: this.fb && pos(id) === 'DL' }, kit, this.set, this.lite); else if (this.fb) { const k = i % 11; a.dress({ num: spare(cast.ids, i), name: ' ', gk: false, seed: 13 + i * 17, look: extraLook(++n), big: k > 7 }, kit, this.set); } });
   }
   size(w, h) { this.W = w; this.H = h; this.tall = w / h < .85; this.cam.aspect = w / h; this.R.setSize(w, h, false); this.cut = true; if (this.soccerFilm && this.sc && this.actors) this.order(this.sc); }
@@ -175,7 +179,7 @@ export class Theatre {
     if (S.net && t >= S.hit && !this.netted) { this.netted = true; if (!this.soccerFilm) w.u.uHit.value.set(S.net[0], S.net[1], S.net[2], w.t); if (!seg.replay) { w.confetti(S.dir * 42, 0, [new T.Color(this.kits[0].glow), new T.Color('#ffffff')]); if (!this.soccerFilm) w.ringAt(S.net[0], S.net[2], '#ffffff', 1.4); } }
     if (this.soccerFilm) { const back = 54.5 - .9 * Math.min(by, 2.44) / 2.44, into = Math.abs(bz) < 3.7 && by < 2.5 ? Math.abs(bx) + .1 - back : 0; this.give = Math.max(0, into, (this.give ?? 0) * Math.exp(-sdt * 3)); if (into > 0) w.u.uHit.value.set(Math.sign(bx), by, bz, this.give); else w.u.uHit.value.w = this.give; w.u.uPress.value = 1; }
     this.camera(seg, t, bx, by, bz, L, dt); const fr = new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse)), sp = new T.Sphere(V(0, 0, 0), 1.7);
-    this.actors.forEach((a, i) => { const k = 3 + i * 11, y = A[k + 1], px = L(k), pz = L(k + 2); sp.center.set(px, .9, pz); const on = y > -50 && !(this.soccerFilm && this.gone?.[segI]?.has(i)) && fr.intersectsSphere(sp); a.root.visible = on; if (!on) return; a.root.position.set(px, 0, pz); const st = this.state(i, A, B, u, x, S); if (this.soccerFilm) { a.rate = seg.rate; const all = this.casts?.[segI]?.[i]; if (all) st.cast = [all, clamp(Math.round((t - seg.from) / seg.rate * 20), 0, all.length - 1)]; const c = this.cam.matrixWorldInverse.elements; st.need = this.H * this.ratio / 2 / Math.tan(this.cam.fov * Math.PI / 360) / Math.max(1, -(c[2] * px + c[6] * .9 + c[10] * pz + c[14])); } if (this.cut) { a.afresh?.(); a.pose(st, 0, 0, this.cam); a.root.position.set(px, 0, pz); } const look = -turn(st.face, Math.atan2(bz - pz, bx - px)); a.pose(st, sdt || 1e-6, st.speed < 6.5 && Math.abs(look) < 1.7 ? look : 0, this.cam); if (a.lod) order.push([this.cam.position.distanceToSquared(sp.center), a]); if (a.seen) a.seen(this.gone?.[segI] ? 1 : this.clear(seg, i, px, pz, L)); });
+    this.actors.forEach((a, i) => { const k = 3 + i * 11, y = A[k + 1], px = L(k), pz = L(k + 2); sp.center.set(px, .9, pz); const on = y > -50 && !(this.soccerFilm && this.gone?.[segI]?.has(i)) && fr.intersectsSphere(sp); a.root.visible = on; if (!on) return; a.root.position.set(px, 0, pz); const st = this.state(i, A, B, u, x, S); if (this.soccerFilm) { a.rate = seg.rate; const all = this.casts?.[segI]?.[i]; if (all) st.cast = [all, clamp(Math.round((t - seg.from) / seg.rate * 20), 0, all.length - 1)]; const c = this.cam.matrixWorldInverse.elements; st.need = this.H * this.ratio / 2 / Math.tan(this.cam.fov * Math.PI / 360) / Math.max(1, -(c[2] * px + c[6] * .9 + c[10] * pz + c[14])); } if (this.cut) { a.afresh?.(); a.pose(st, 0, 0, this.cam); a.root.position.set(px, 0, pz); } const look = -turn(st.face, Math.atan2(bz - pz, bx - px)); a.pose(st, sdt, st.speed < 6.5 && Math.abs(look) < 1.7 ? look : 0, this.cam); if (a.lod) order.push([this.cam.position.distanceToSquared(sp.center), a]); if (a.seen) a.seen(this.gone?.[segI] ? 1 : this.clear(seg, i, px, pz, L)); });
     order.sort((a, b) => a[0] - b[0]).forEach(([d, a], i) => { const hi = d < (this.lite ? 80 : 130) && i < (this.lite ? 3 : 6); a.lod[0].visible = !hi; a.lod[1].visible = hi; });
     const v = V(B[0] - A[0], B[1] - A[1], B[2] - A[2]), len = v.length(); this.ball.position.set(bx, Math.max(by, this.fb ? .09 : .12), bz); if (this.fb) { const d = len * 60 > 9 && by > 1 ? v.normalize() : V(1, 0, 0); this.ball.quaternion.setFromUnitVectors(V(0, 1, 0), d); if (len * 60 > 9) this.ball.rotateY(this.t * 22); } else if (len > 1e-4 && moving) this.ball.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(V(v.z, 0, -v.x).normalize(), len * seg.rate / .12));
     this.ball.visible = true; if (this.soccerFilm) this.actors.forEach((a, i) => { const k = 3 + i * 11; if (a.root.visible && A[k + 9] > .5 && (A[k + 6] === ANIM.DIVE || A[k + 6] === ANIM.SAVE)) a.hold(this.ball, A[k + 7], this.cam); });
@@ -226,5 +230,5 @@ export class Theatre {
     const l = (this.beat ??= []); l.push(raw); if (l.length > 24) l.shift(); this.behind = raw > .05 ? (this.behind ?? 0) + raw : Math.max(0, (this.behind ?? 0) - raw); const mid = l.length === 24 && this.behind > 1.5 ? [...l].sort((a, b) => a - b)[12] : 0;
     if (mid > .05 && this.ratio > .75) { this.behind = this.slow = 0; this.beat = []; this.ratio = Math.max(.75, Math.min(this.ratio - .25, Math.floor(this.ratio * Math.sqrt(.033 / mid) * 4) / 4)); this.R.setPixelRatio(this.ratio); this.R.setSize(this.W, this.H, false); return; }
     this.slow = raw > .026 ? this.slow + 1 : Math.max(0, this.slow - .5); if (this.slow < 60) return; this.slow = 0; if (this.ratio > .75) { this.ratio = Math.max(.75, this.ratio - .25); this.R.setPixelRatio(this.ratio); this.R.setSize(this.W, this.H, false); } else if (this.R.shadowMap.type !== T.BasicShadowMap) { this.R.shadowMap.type = T.BasicShadowMap; this.world.sun.shadow.map?.dispose(); this.world.sun.shadow.map = null; this.world.sun.shadow.mapSize.set(512, 512); } }
-  dispose() { this.dead = true; this.next = null; crowd(0); suspend(true); const keep = new Set(Object.values(GEO)); this.scene.traverse((o) => { if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); for (const m of [o.material].flat()) if (m) { m.map?.dispose(); m.dispose(); } }); this.actors?.forEach((a) => { a.u?.uNum?.value?.dispose(); a.skel?.dispose(); }); dropAll(); if (this.world) { this.world.dead = true; this.world.fans?.forEach((t) => t.dispose()); this.world.envRT?.dispose(); } this.world?.sun.shadow.map?.dispose(); this.R.dispose(); }
+  dispose() { this.dead = true; this.next = null; crowd(0); suspend(true); const keep = new Set(Object.values(GEO)); this.scene.traverse((o) => { if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); for (const m of [o.material].flat()) if (m) { m.map?.dispose(); m.dispose(); } }); if(this.fb)this.set?.forEach(texture=>texture.dispose()); this.actors?.forEach((a) => { a.u?.uNum?.value?.dispose(); a.skel?.dispose(); }); dropAll(); if (this.world) { this.world.dead = true; this.world.fans?.forEach((t) => t.dispose()); this.world.envRT?.dispose(); } this.world?.sun.shadow.map?.dispose(); this.R.dispose(); }
 }

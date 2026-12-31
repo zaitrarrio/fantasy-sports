@@ -1,5 +1,6 @@
 // Stages each moment: turns "she scored, set up by her" into 22 people and a ball moving for a few seconds.
 // The staging is invented; who did it, and how it ended, never is.
+import { arc } from "./kinematics.ts";
 import { whole, type Steps } from "./bits.ts";
 import { streamFor, type Rng } from "../../../sim/src/rng.ts";
 import type { Highlight, MatchReel } from "../lib/highlights.ts";
@@ -144,14 +145,32 @@ function* bake(cast: Actor[], ball: Ball[], secs: number, dir: number, lanes: La
     });
   }
   if (refuse?.(frames)) return []; yield; if (touches) yield* kicked(frames, ball, touches); else { let px = 0, py = 0.11, pz = 0;
-  const hand = (f: number, i: number, mode: string): [number, number, number] => { const k = 3 + i * 11, v = frames[clamp(f, 0, n - 1)], c = Math.cos(v[k + 3]), s = Math.sin(v[k + 3]); if (mode === "foot") { const d = 0.52 + v[k + 4] * 0.05 * (1 + 0.5 * Math.sin(v[k + 5])); return [v[k] + c * d, 0.11, v[k + 2] + s * d]; } if (mode === "arm") return [v[k] + c * 0.2 - s * 0.24, 1.08, v[k + 2] + s * 0.2 + c * 0.24]; return [v[k] + c * 0.36, v[k + 6] === A.STANCE ? 0.45 : 1.15, v[k + 2] + s * 0.36]; };
+  const hand = (f: number, i: number, mode: string): [number, number, number] => { const k = 3 + i * 11, v = frames[clamp(f, 0, n - 1)], c = Math.cos(v[k + 3]), s = Math.sin(v[k + 3]); if (mode === "foot") { const d = 0.52 + v[k + 4] * 0.05 * (1 + 0.5 * Math.sin(v[k + 5])); return [v[k] + c * d, 0.11, v[k + 2] + s * d]; } if (mode === "arm") {
+      const catchReach = v[k+6] === A.CATCH ? 1 - ease((v[k+7] - .45) / .31) : 0;
+      const fall = v[k+6] === A.FALL ? ease(v[k+7]/.48) : 0;
+      const reach = .2 + catchReach*.29, across = .22*(1-catchReach);
+      return [v[k]+c*reach-s*across,1.08+.59*catchReach-.82*fall,v[k+2]+s*reach+c*across];
+    }
+    if (v[k+6] === A.PASS) {
+      const lift = ease((v[k+7]-.1)/.5);
+      return [v[k]+c*.35,1.15+lift*.8,v[k+2]+s*.35];
+    } return [v[k] + c * 0.36, v[k + 6] === A.STANCE ? 0.45 : 1.15, v[k + 2] + s * 0.36]; };
   let start: [number, number, number] = [0, 0.11, 0], on: Ball | null = null;
+  let receiver: [number,number,number] | null = null;
   for (let f = 0; f < n; f++) {
     const t = f * dt, b = ball.find((q) => t >= q.t0 && t < q.t1) ?? ball.at(-1)!;
-    if (b !== on) { if (f) start = [px, py, pz]; on = b; }
+    if (b !== on) {
+      if (f) start = [px, py, pz];
+      on = b;
+      // Solve for the actual receiver after acceleration, braking and collisions.
+      // The scripted route is only a target and can be several metres away.
+      const next = ball[ball.indexOf(b)+1];
+      receiver = "fly" in b && b.y1>1 && next && "carry" in next
+        ? hand(Math.ceil(b.t1*FPS),next.carry,next.mode) : null;
+    }
     if ("rest" in b) { const u = f ? 1 - Math.exp(-9 * dt) : 1; px += (b.rest[0] - px) * u; pz += (b.rest[1] - pz) * u; py += (0.11 - py) * u; }
-    else if ("carry" in b) { frames[f][3 + b.carry * 11 + 9] = 1; const h = hand(f, b.carry, b.mode), u = f ? 1 - Math.exp(-24 * dt) : 1; px += (h[0] - px) * u; py += (h[1] - py) * u; pz += (h[2] - pz) * u; }
-    else if ("fly" in b) { const u = clamp((t - b.t0) / (b.t1 - b.t0), 0, 1), e = typeof b.fly === "number" ? hand(Math.round(b.t1 * FPS), b.fly, "foot") : [b.fly[0], 0, b.fly[1]], y0 = b.y0 ?? start[1]; px = lerp(start[0], e[0], u); pz = lerp(start[2], e[2], u); py = lerp(y0, b.y1, u) + 4 * b.apex * u * (1 - u); }
+    else if ("carry" in b) { frames[f][3 + b.carry * 11 + 9] = 1; const h = hand(f, b.carry, b.mode), u = f && t-b.t0<.12 && Math.hypot(h[0]-px,h[2]-pz)>.4 ? 1 - Math.exp(-24 * dt) : 1; px += (h[0] - px) * u; py += (h[1] - py) * u; pz += (h[2] - pz) * u; }
+    else if ("fly" in b) { const u = clamp((t - b.t0) / (b.t1 - b.t0), 0, 1), e = receiver ?? (typeof b.fly === "number" ? hand(Math.round(b.t1 * FPS), b.fly, "foot") : [b.fly[0], 0, b.fly[1]]), y0 = b.y0 ?? start[1]; px = lerp(start[0], e[0], u); pz = lerp(start[2], e[2], u); py = lerp(y0, receiver?.[1] ?? b.y1, u) + arc(t-b.t0,b.t1-b.t0); }
     frames[f][0] = px; frames[f][1] = py; frames[f][2] = pz;
   } }
   if (dir < 0) for (const v of frames) { v[0] *= -1; v[2] *= -1; for (let k = 3; k < FRAME; k += 11) { v[k] *= -1; v[k + 2] *= -1; v[k + 3] += Math.PI; if (v[k + 6] === A.DIVE) v[k + 8] *= -1; } }

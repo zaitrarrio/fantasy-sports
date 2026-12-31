@@ -241,6 +241,10 @@ export function Hub({
             )}
           </div>
         )}
+        <section className="between spotlight">
+          <h2>Motion pilot</h2>
+          <button onClick={()=>location.assign("?view=pilot#motion")}>Compare three players <ChevronRight size={17}/></button>
+        </section>
         <footer>
           <HardDrive size={16} /> Saved on this device{" "}
           <span>Original athletes · Simulated matches · Free to play</span>

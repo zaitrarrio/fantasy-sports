@@ -7,3 +7,27 @@ Each division has six full-body conditioning images in `refs/`. Groups 0, 1 and 
 3. Commit the three WebP atlases under `web/public/motions`. The packer enforces identical pose endpoints. Keep the row order and dimensions in sync with `web/src/watch/teamGraph.ts`. From web run `node --test test/teamGraph.test.ts`.
 
 Each athlete has an independent playback cursor. Starts run in reverse for stops. Football adds falls and recoveries. These shared movements do not encode individual faces or jersey numbers.
+
+## Individual playback and contact checks
+
+After running the base packer, run these commands from the repository root.
+
+```sh
+python tools/team-graphs/stride.py /path/to/work
+python tools/team-graphs/players.py /path/to/DejaVuSansCondensed-Bold.ttf
+```
+
+The stride packer retains all 124 side-view frames and measures the supporting shoe against the hip centre. Both replays project the planned ground contact onto the camera axis, choose the closest shoe within the current half-stride and limit residual horizontal correction to 5.5 cm. The test suite checks straight runs at four speeds in both directions. Front and rear views use the stride phase. Numbered run sheets use the existing takes with roster numbers and adjusted skin tones. Those sheets share the source performances. Stature and tempo are casting choices derived from role and player ID.
+
+## Individual pilot
+
+Copy the pilot folder to the same H3 environment. Run the following in a separate working directory with an empty output folder. Both commands consume GPU time.
+
+```sh
+python -m pilot.render
+python -m pilot.render --wide
+```
+
+The first pass generates 27 silent clips. The second pass gives jumps and throws more headroom. Transfer the files, verify the list of hashes and run `python tools/team-graphs/pilot/pack.py /path/to/pilot-takes` locally. Check the contact sheets and per-shot JSON for edge contact before publishing. The selected clips meet at one ready pose for each player. Each row contains 24 sampled frames. Look at the complete takes before moving a release or catch marker.
+
+The viewer at `#motion` compares all nine actions. Replays select compatible actions from game state, so a possession need not use every take. Shared clips cover the remaining camera angles and transitions. Use `node --test test/kinematics.test.ts test/teamGraph.test.ts` in web to check the atlas dimensions, graph connectivity, dribble, release and foot placement.

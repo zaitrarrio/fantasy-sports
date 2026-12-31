@@ -10,9 +10,9 @@ export type Division = "grid" | "women" | "hoop";
 export type Pose =
   "ready" | "side" | "front" | "back" | "guard" | "load" | "down";
 type Edge = Clip & { row: number; reverse: boolean; duration: number };
-export type Graph = Manifest & { clips: Edge[] };
+export type Graph = Omit<Manifest, "clips"> & { clips: Edge[] };
 export const columns = 16,
-  rows = 12,
+  rows = 15,
   width = 192,
   height = 224;
 export const sourceRows = [
@@ -28,6 +28,9 @@ export const sourceRows = [
   "gather",
   "shoot",
   "fall",
+  "sprint-side",
+  "sprint-front",
+  "sprint-back",
 ] as const;
 
 export function teamGraph(division: Division): Graph {
@@ -73,6 +76,7 @@ export function teamGraph(division: Division): Graph {
   add("idle", "ready", "ready", 1.8);
   for (const way of ["side", "front", "back"] as const) {
     add(way, way, way, 0.54);
+    add(`sprint-${way}`, way, way, 0.44);
     link(`start-${way}`, way, 0.22);
   }
   link("block", "guard", 0.24);
@@ -160,10 +164,36 @@ export async function loadMotion(division: Division) {
   const graph = teamGraph(division);
   const image = new Image();
   image.src = graph.clips[0].src;
-  await image.decode();
+  const steps = new Image();
+  steps.src = "./motions/" + division + "-steps.webp";
+  const [, feet, , anchors] = await Promise.all([
+    image.decode(),
+    fetch("./motions/" + division + ".json").then(
+      (r) => r.json() as Promise<number[][]>,
+    ),
+    steps.decode(),
+    fetch("./motions/" + division + "-steps.json").then(
+      (r) => r.json() as Promise<number[]>,
+    ),
+  ]);
+  if (
+    feet.length !== rows ||
+    feet.some(
+      (track) => track.length !== columns || !track.every(Number.isFinite),
+    )
+  )
+    throw Error("Invalid shoe anchors");
+
   if (image.width !== width * columns || image.height !== height * rows)
     throw Error("Unexpected motion atlas dimensions");
-  return { graph, image };
+  if (
+    anchors.length !== 124 ||
+    !anchors.every(Number.isFinite) ||
+    steps.width !== 2304 ||
+    steps.height !== 1344
+  )
+    throw Error("Invalid stride sheet");
+  return { graph, image, feet, division, steps, anchors };
 }
 
 // Only saturated magenta fabric is dyed. Preserve the shadows in the cloth.
