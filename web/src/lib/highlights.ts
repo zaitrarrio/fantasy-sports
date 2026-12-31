@@ -39,6 +39,7 @@ export function split(total: number, n: number, rng: Rng, min = 0): number[] {
 }
 
 export function reel(sport: Sport, seed: string, week: number, index: number): MatchReel {
+  if(sport==="basketball") throw new Error("Use the basketball possession feed")
   const { fx, results } = weekResults(sport, seed, week), f = fx[index], r = results[index];
   const clubs: [string, string] = [f.home.teamId, f.away.teamId], squads: [string[], string[]] = [f.home.athletes.map((a) => a.id), f.away.athletes.map((a) => a.id)];
   let list: Omit<Highlight, "score">[] = [];

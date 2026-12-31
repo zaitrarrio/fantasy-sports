@@ -32,7 +32,7 @@ export function Watch({ l, week, index, onIndex, onClose }: { l: L.League; week:
   const screen = useRef<HTMLVideoElement>(null), rolling = useRef(""), loaded = useRef(""), waited = useRef(0);
   const at = Math.min(place, r.moments.length - 1); // the other match may have fewer moments than the one just watched
   const live = useRef({ at, paused, fast, clock: 0, scene: null as Scene | null }); Object.assign(live.current, { at, paused, fast });
-  const h = r.moments[at], names = r.clubs.map((c) => L.clubById.get(c)!.name), score = known ? h.score : at ? r.moments[at - 1].score : [0, 0], unit = l.sport === "football" ? "TD" : "";
+  const h = r.moments[at], names = r.clubs.map((c) => L.clubById.get(c)!.name), score = known ? h.score : at ? r.moments[at - 1].score : [0, 0], unit = L.leagues[l.sport].game === "football" ? "TD" : "";
   const mine = l.history[week - 1]?.lineups, tagOf = (id: string) => { if (!mine) return null; for (const m of L.MANAGERS) if (mine[m.id].includes(id)) return m.id === "me" ? "Your player" : L.teamName(l, m.id); return null; };
 
   useEffect(() => { const prev = document.activeElement as HTMLElement | null, o = document.body.style.overflow; document.body.style.overflow = "hidden"; box.current?.focus(); return () => { document.body.style.overflow = o; prev?.focus?.(); }; }, []);
@@ -41,7 +41,7 @@ export function Watch({ l, week, index, onIndex, onClose }: { l: L.League; week:
     void (async () => {
       try {
         const m = await import("./watch/theatre.js"); if (dead) return; lib.current = m; m.startAudio(); m.suspend(false);
-        const lite = matchMedia("(pointer:coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4, t = new m.Theatre(c, l.sport, lite, filmed); show.current = t; await t.load((x) => !dead && setReady(x)); if (dead) return;
+        const lite = matchMedia("(pointer:coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4, t = new m.Theatre(c, L.leagues[l.sport].game, lite, filmed); show.current = t; await t.load((x) => !dead && setReady(x)); if (dead) return;
         const fit = () => t.size(innerWidth, innerHeight); fit(); addEventListener("resize", fit); cleanup.push(() => removeEventListener("resize", fit)); setBuilt(true);
       } catch (e) { console.error(e); if (!dead) setFailed("This device couldn’t start the 3D view. It needs WebGL, and a connection the first time."); }
     })();

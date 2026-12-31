@@ -52,7 +52,7 @@ export function Draft({
       <div className="clock">
         <span>
           <img
-            src={photo(lastPick ?? (l.sport === "soccer" ? "okafor" : "rose"))}
+            src={photo(lastPick ?? L.leagues[l.sport].cover)}
             alt=""
           />
         </span>

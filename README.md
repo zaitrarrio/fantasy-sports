@@ -1,6 +1,6 @@
 # Fantasy HQ
 
-Fantasy leagues for women's soccer and women's football. Built on [rose-league](https://github.com/zaitrarrio/rose-league): its sim engine, scoring, 60 of its original athletes and their portraits.
+Four fantasy leagues cover women’s soccer, women’s and men’s American football, and men’s basketball. Built on [rose-league](https://github.com/zaitrarrio/rose-league): its sim engine, scoring, 60 of its original athletes and their portraits.
 
 ```bash
 task setup   # .env and dependencies
@@ -12,7 +12,7 @@ Needs Node 24+. Without Task, run `npm --prefix sim ci`, `npm --prefix web ci` a
 
 ## League hub
 
-Adapted from [soccer-fantasy at clipgraph](https://github.com/zaitrarrio/soccer-fantasy/tree/3bad7746a4a00ede20b6db8e86c6a3d3f217ce40). The hub shows each league’s current draft pick, week and record or champion. Search all 60 original players by name, position or club, filter by sport and bookmark players for the draft. Use the Watchlist filter to see available favorites.
+Adapted from [soccer-fantasy at clipgraph](https://github.com/zaitrarrio/soccer-fantasy/tree/3bad7746a4a00ede20b6db8e86c6a3d3f217ce40). The hub shows each league’s current draft pick, week and record or champion. Search all 124 original players by name, position or club, filter by sport and bookmark players for the draft. Use the Watchlist filter to see available favorites.
 
 Saves and bookmarks stay in local storage. Existing saves on the same origin use the original key. A new host starts with empty leagues. No external sports feed or account is required.
 
@@ -22,15 +22,37 @@ To check the mobile flows with a local server running, use `cd web && npx playwr
 
 ## The game
 
-Each sport is its own four-team league: you and three AI managers.
+Each division is its own four-team league: you and three AI managers.
 
 - **Draft:** six-round snake draft. Averages come from eight simulated preseason matches.
-- **Lineup:** five starters and one bench. Soccer: GK, DF, MF, FWD, FLEX. Football: QB, RB, WR, FLEX, DEF.
+- **Lineup:** five starters and one bench. Soccer: GK, DF, MF, FWD, FLEX. Football: QB, RB, WR, FLEX, DEF. Basketball: PG, SG, SF, PF, C.
 - **Season:** nine head-to-head weeks, then the top two play a final.
-- **Watch:** every match plays out in a 3D stadium: goals, saves and cards in soccer; touchdowns, big gains, sacks and turnovers in football. Points land on the fantasy team that owns each player.
-- **Players:** 60,000-triangle models moved by motion capture. All 28 soccer athletes have their own portrait on the face; 13 have a body model of their own and 15 share one. Football players share one body in club colours, with their own number, name and skin tone. Every footprint is planned from the player's whole path (`web/src/watch/steps.ts`), so feet stay planted, runs leave the ground between steps, and bodies lean into turns and stops. If the models can't load, the simpler code-sculpted players step in. `tools/characters` holds the pipeline.
+- **Watch:** basketball has an animated half-court play diagram, quarter navigation and a final box score. Soccer and football play out in a 3D stadium: goals, saves and cards in soccer; touchdowns, big gains, sacks and turnovers in football. Points land on the fantasy team that owns each player.
+- **Stadium players:** 60,000-triangle models moved by motion capture. All 28 soccer athletes have their own portrait on the face; 13 have a body model of their own and 15 share one. Both football divisions use the same base mesh in club colours, with their own number, name and skin tone. Every footprint is planned from the player's whole path (`web/src/watch/steps.ts`), so feet stay planted, runs leave the ground between steps, and bodies lean into turns and stops. If the models can't load, the simpler code-sculpted players step in. `tools/characters` holds the pipeline.
 - **Filmed players (`clipgraph` branch):** soccer matches are played by film instead of models. Each athlete is a graph of short cut-out clips on an upright card on the 3D pitch, dyed in her club's colours. `tools/sprites` holds the pipeline; build with `VITE_PLAYERS=models` for the modelled players.
 - **Between weeks:** cover absences, sign free agents, trade one for one. Each rival can sign one player a week.
+
+## Adding a league
+
+1. Register a stable save key in `web/src/lib/registry.ts`. Keep the sport engine separate from the league key. For example, `football` and `gridiron` both use the American football simulator. Keep athlete IDs, club IDs and club names globally unique. The current schedule requires four clubs, four managers, five starters and one bench player.
+2. Supply clubs, player ratings, position slots and art. The two men’s leagues use original cover portraits and numbered uniform cards for the remaining players. Confirm every slot has enough eligible players for four teams.
+3. For a new game, implement a deterministic simulator in `sim/src`, dispatch in `simulate.ts`, and expose the same scoring weights to the rules screen and point breakdown. Connect a replay viewer to `Season.tsx`. Keep all scores independent of the visuals.
+4. Exercise the shared league tests, the new event reconciliation tests and the mobile flow. Preserve the existing keys when extending saved leagues.
+
+Basketball alternates possessions and models twos, threes, assists, defensive rebounds, blocks, steals, turnovers and overtime. It omits fouls, free throws, offensive rebounds and individual minutes. Shot positions illustrate the simulated actions. The default viewer uses a diagram.
+
+## Optional LTX Graph clips
+
+Use Node 24 to plan shots locally. The renderer uses the [FastVideo OTS](https://github.com/zaitrarrio/fastvideo-ots) Linux CUDA setup with its configured LTX Graph weights, FFmpeg and ffprobe. Set `FVD_OTS` to the absolute checkout path and `FV_WEIGHTS` to the mounted model directory on that machine. No GPU credentials belong in the browser or repository.
+
+```sh
+node tools/film-sports.mjs plan grid-0-throw hoop-0-three
+node tools/film-sports.mjs render grid-0-throw hoop-0-three
+# Review the silent action and check the athlete, uniform and timing before approval.
+node tools/film-sports.mjs approve grid-0-throw hoop-0-three
+```
+
+Run `plan` without keys to list all 88 candidate shots. Rendering requires explicit keys and writes to `sports-takes/` or `FILM_WORK`. Approval verifies the 384×288, 81-frame, 16 fps profile, strips audio and writes MP4s to `web/public/films` plus metadata in `web/src/lib/approved.json`. Review the generated text-to-video takes for identity drift. Commit both outputs and rebuild. The manifest starts empty. The existing soccer and women’s football films remain available independently.
 
 ## Layout
 
@@ -47,7 +69,7 @@ Each sport is its own four-team league: you and three AI managers.
 ## Decisions
 
 1. **One league per sport.** Rose League mixes both sports in one squad. Soccer players average about 4 points and football players about 13, so a mixed squad always favours football.
-2. **Four teams, six players.** Set by the registry: four goalkeepers and four quarterbacks, so four teams can each have one. It leaves four free agents in soccer and eight in football.
+2. **Four teams, six players.** Set by the registry: four goalkeepers and four quarterbacks, so four teams can each have one. It leaves four free agents in soccer and eight in each other league.
 3. **Goalkeepers and quarterbacks are never sidelined.** There is no spare to replace them with.
 4. **Results are derived, not stored.** A league saves its seed, rosters and lineups. Every stat line is re-simulated from the seed.
 5. **The show never changes the result.** Who did what, and how it ended, comes from the stat lines. Clock times, formations and movement are staged. Tests check that every goal, save, card, touchdown, sack and turnover appears once and ends as recorded.

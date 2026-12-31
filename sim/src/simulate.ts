@@ -1,3 +1,4 @@
+import { basketball } from "./basketball.ts";
 import { simulateFootball } from "./football.ts";
 import { simulateSoccer } from "./soccer.ts";
 import type { Fixture, FixtureResult } from "./types.ts";
@@ -20,6 +21,7 @@ export function simulate(seed: string, fixture: Fixture, director?: DirectorInpu
       throw new Error(`lineup for ${lineup.teamId} lists the same athlete more than once`);
     }
   }
+  if (fixture.sport === "basketball") return basketball(seed,fixture);
   const partial =
     fixture.sport === "football"
       ? simulateFootball(seed, fixture, director)

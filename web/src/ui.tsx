@@ -1,8 +1,9 @@
+import {portrait} from "./lib/portraits.ts"
 import { useEffect, useRef, type ReactNode } from "react";
 import { byId, clubByName, fixtureFor, fmt, form, outs, pos, week, type League } from "./lib/league.ts";
 
-export const thumb = (id: string) => `./thumbs/${id}.webp`;
-export const photo = (id: string) => `./athletes/${id}.webp`;
+export const thumb = (id:string)=>portrait(id,true)
+export const photo = (id:string)=>portrait(id)
 export const last = (id: string) => byId.get(id)!.fullName.split(" ").slice(1).join(" ");
 export const full = (id: string) => byId.get(id)!.fullName;
 

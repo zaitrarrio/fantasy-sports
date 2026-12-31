@@ -1,5 +1,5 @@
 // How each athlete and club looks in 3D, matched by eye to the portraits.
-import { byId } from "../lib/league.ts";
+import { byId, clubById } from "../lib/league.ts";
 
 const SKIN = { a: "#e8c3ab", b: "#d9ab8c", c: "#bd8a66", d: "#8f5f42", e: "#6a4230", f: "#4c2e22" } as const;
 const HAIR = { k: "#17110f", n: "#3a2418", m: "#6a4427", g: "#c79a5f", l: "#dcbf8c", r: "#8d3a1c" } as const;
@@ -11,7 +11,7 @@ const CODE: Record<string, string> = {
   rose: "cnl", rue: "dkl", sable: "ckt", solace: "eks", solis: "cnl", stone: "alt", strom: "agl", talvi: "all", tam: "bkt", "tara-corvo": "bkl", vasquez: "cnt", voss: "bml", weil: "bnt", weiss: "bnt",
 };
 export interface Look { skin: string; hair: string; style: string }
-export const lookOf = (id: string): Look => { const c = CODE[id] ?? "bnt"; return { skin: SKIN[c[0] as keyof typeof SKIN], hair: HAIR[c[1] as keyof typeof HAIR], style: STYLE[c[2] as keyof typeof STYLE] }; };
+export const lookOf = (id: string): Look => { const c = CODE[id] ?? (id.startsWith("grid-")?["eks","bns","dkf","ams","fks","cks"][Number(id.slice(5))%6]:"bnt"); return { skin: SKIN[c[0] as keyof typeof SKIN], hair: HAIR[c[1] as keyof typeof HAIR], style: STYLE[c[2] as keyof typeof STYLE] }; };
 /** Unnamed players who fill out a football side. */
 export const extraLook = (n: number): Look => ({ skin: Object.values(SKIN)[(n * 7) % 6], hair: Object.values(HAIR)[(n * 5) % 4], style: n % 2 ? "tied" : "long" });
 export const hash = (s: string) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h; };
@@ -28,7 +28,7 @@ const KITS: Record<string, Kit> = {
 };
 /** Away sides wear white with their own trim, because most club kits are black. */
 export function kitOf(club: string, away: boolean): Kit {
-  const h = KITS[club]; if (!away) return h;
+  const color=clubById.get(club)?.color; const h = color?k(color,"#b4d7ff",color,color,6,"#ffffff",color,color,"#ffffff"):KITS[club]; if (!away) return h;
   const accent = ["rl-premier"].includes(club) ? "#8d99a8" : h.shirt2 === "#6e0a1b" ? RED : h.shirt2 === "#0e4d3a" ? RED : h.shirt2;
   return { ...h, shirt: BONE, shirt2: accent, shorts: BONE, socks: accent, num: "#17110f", gk: "#5b3a8c" };
 }

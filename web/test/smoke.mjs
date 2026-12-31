@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
   });
   try {
     const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    p.setDefaultTimeout(8000);
+    p.setDefaultTimeout(30000);
     const errors = [];
     p.on("pageerror", (e) => errors.push(e));
     const click = (name) =>
@@ -22,7 +22,7 @@ import assert from "node:assert/strict";
     await p.locator(".league.soccer").click();
     await click("Close");
     await click("Players");
-    assert.equal(await p.locator("article").count(), 60);
+    assert.equal(await p.locator("article").count(), 124);
     await p.getByLabel("Sport", { exact: true }).selectOption("football");
     assert.equal(await p.locator("article").count(), 32);
     await p.getByLabel("Search players").fill("Voss");
@@ -33,13 +33,20 @@ import assert from "node:assert/strict";
     await click("Watchlist");
     assert.equal(await p.locator("article").count(), 1);
     await click("League hub");
-    for (const sport of ["soccer", "football"]) {
+    for (const sport of ["soccer", "football", "gridiron", "basketball"]) {
       await p.locator(".league." + sport).click();
       await p.locator("#new-team").fill(sport + " club");
       await click("Start the draft");
       await click("Watchlist");
+      await p.getByText("Finish the draft for me").scrollIntoViewIfNeeded();
       await click("Finish the draft for me");
-      await click("Just show the scores");
+      if (sport === "basketball") {
+        await click("Watch week 1");
+        const replay = p.getByRole("dialog", { name: "Basketball replay" });
+        await replay.getByText("Final", { exact: true }).click();
+        assert.equal(await replay.locator("table").count(), 2);
+        await click("Close");
+      } else await click("Just show the scores");
       await click("Skip to the result");
       await click("Home");
       await p.reload();

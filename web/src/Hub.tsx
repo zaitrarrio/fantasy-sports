@@ -16,12 +16,12 @@ import { type Saves } from "./lib/store";
 import { useWatchlist, toggle } from "./lib/watchlist";
 import "./hub.css";
 
-const sports = ["soccer", "football"] as const;
+const sports = L.sports;
 const ids = sports
   .flatMap((s) => L.pool(s))
   .sort((a, b) => full(a).localeCompare(full(b)));
-const featured = ["ibarra", "voss", "brenner", "kade", "mensah"];
-const cover = { soccer: "okafor", football: "rose" };
+const featured = ["ibarra", "grid-0", "voss", "hoop-0", "mensah"];
+
 const pages = ["League hub", "Players", "Watchlist"] as const;
 function Ball({ sport }: { sport: L.Sport }) {
   return (
@@ -35,7 +35,12 @@ function Ball({ sport }: { sport: L.Sport }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {sport === "soccer" ? (
+      {sport === "basketball" ? (
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M2 12h20M12 2v20M5 5q9 7 0 14M19 5q-9 7 0 14" />
+        </>
+      ) : sport === "soccer" ? (
         <>
           <circle cx="12" cy="12" r="10" />
           <path fill="currentColor" d="M12 8l4 3-1.5 5h-5L8 11z" />
@@ -85,7 +90,7 @@ export function Hub({
     : (page === "Watchlist" ? saved : ids).filter((id) => {
         const player = L.byId.get(id)!;
         return (
-          (sport === "All sports" || sport === player.sport) &&
+          (sport === "All sports" || sport === player.league) &&
           [full(id), player.club, L.pos(id)]
             .join(" ")
             .toLowerCase()
@@ -136,10 +141,14 @@ export function Hub({
                     className={"league " + s}
                     onClick={() => enter(s)}
                   >
-                    <img src={photo(cover[s])} alt="" fetchPriority="high" />
+                    <img
+                      src={photo(L.leagues[s].cover)}
+                      alt=""
+                      fetchPriority="high"
+                    />
                     <span className="sportLabel">
                       <Ball sport={s} />
-                      Women’s
+                      {L.leagues[s].division}
                     </span>
                     <span className="hd">{L.SPORT_NAME[s]}</span>
                     {l && <b>{l.teamName}</b>}
@@ -177,7 +186,7 @@ export function Hub({
               <option>All sports</option>
               {sports.map((s) => (
                 <option value={s} key={s}>
-                  {L.SPORT_NAME[s]}
+                  {L.title(s)}
                 </option>
               ))}
             </select>
@@ -185,7 +194,7 @@ export function Hub({
         )}
         <div className={"gallery " + (home ? "featured" : "")}>
           {list.map((id, i) => {
-            const s = L.pool("soccer").includes(id) ? "soccer" : "football",
+            const s = L.byId.get(id)!.league,
               checked = saved.includes(id);
             return (
               <article key={id} className={s}>
@@ -198,7 +207,7 @@ export function Hub({
                   <span>
                     <strong>{full(id)}</strong>
                     <small>
-                      {L.SPORT_NAME[s]} <em>·</em> {L.pos(id)}
+                      {L.title(s)} <em>·</em> {L.pos(id)}
                     </small>
                   </span>
                 </button>
@@ -245,8 +254,8 @@ export function Hub({
             </div>
             <h3>1. Pick a league</h3>
             <p>
-              Soccer and American football each have their own season. Switch
-              between them at any time. Progress stays in this browser.
+              All four leagues have independent seasons. Switch between them at
+              any time. Progress stays in this browser.
             </p>
             <h3>2. Draft six players</h3>
             <p>
@@ -278,8 +287,7 @@ export function Hub({
           </div>
           <div className="body solo">
             <b>
-              {L.SPORT_NAME[league]} · {a.club} · {L.pos(selected)} · #
-              {a.number}
+              {L.title(league)} · {a.club} · {L.pos(selected)} · #{a.number}
             </b>
             <p>{a.hook}.</p>
             <button className="btn alt" onClick={() => toggle(selected)}>
@@ -294,8 +302,7 @@ export function Hub({
                 enter(league);
               }}
             >
-              {saves[league] ? "Continue" : "Start"} {L.SPORT_NAME[league]}{" "}
-              season
+              {saves[league] ? "Continue" : "Start"} {L.title(league)} season
             </button>
           </div>
         </Sheet>

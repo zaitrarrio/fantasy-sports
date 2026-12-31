@@ -2,12 +2,16 @@
 // transfers, trades, standings. Pure functions over plain JSON state.
 // Match results and fantasy points always come from the sim engine in /sim.
 import {
-  ATHLETES, CLUBS, FOOTBALL_SCORING, SOCCER_SCORING, deriveEvents, scoreFootball, simulate,
-  type AthleteResult, type CanonAthlete, type Fixture, type FixtureResult,
+  FOOTBALL_SCORING, SOCCER_SCORING, deriveEvents, scoreFootball, simulate,
+  type AthleteResult, type Fixture, type FixtureResult,
 } from "../../../sim/src/index.ts";
 import { streamFor } from "../../../sim/src/rng.ts";
 
-export type Sport = "soccer" | "football";
+import {athletes as ATHLETES,clubs as CLUBS,sports,leagues,slots,type Sport} from "./registry.ts"
+import {HOOPS_POINTS,type Stat} from "../../../sim/src/basketball.ts"
+export {sports,leagues,title,type Sport} from "./registry.ts"
+export {HOOPS_POINTS}
+function perLeague<T>(fn:(s:Sport)=>T){return Object.fromEntries(sports.map(s=>[s,fn(s)])) as Record<Sport,T>}
 export type ManagerId = "me" | "siren" | "solaris" | "ember";
 export interface Slot { label: string; accepts: string[] }
 export interface Week {
@@ -31,31 +35,22 @@ export const MANAGERS: { id: ManagerId; name: string }[] = [
   { id: "me", name: "Valkyrie XI" }, { id: "siren", name: "Siren Storm" },
   { id: "solaris", name: "Solaris Dynasty" }, { id: "ember", name: "Ember Court" },
 ];
-export const SPORT_NAME: Record<Sport, string> = { soccer: "Soccer", football: "Football" };
-export const SLOTS: Record<Sport, Slot[]> = {
-  soccer: [
-    { label: "GK", accepts: ["GK"] }, { label: "DF", accepts: ["DF"] }, { label: "MF", accepts: ["MF"] },
-    { label: "FWD", accepts: ["FWD"] }, { label: "FLEX", accepts: ["DF", "MF", "FWD"] },
-  ],
-  football: [
-    { label: "QB", accepts: ["QB"] }, { label: "RB", accepts: ["RB"] }, { label: "WR", accepts: ["WR"] },
-    { label: "FLEX", accepts: ["RB", "WR", "TE"] }, { label: "DEF", accepts: ["LB", "DL"] },
-  ],
-};
+export const SPORT_NAME=perLeague(s=>leagues[s].name)
+export const SLOTS=perLeague(s=>slots[leagues[s].game].map(spec=>{
+ const [label,positions]=spec.split(":")
+ return {label,accepts:(positions??label).split(",")}
+}))
 export const ROSTER = 6;
 export const REGULAR_WEEKS = 9;
 export const FINAL_WEEK = 10;
 const PRESEASON = 8;
 const IDS = MANAGERS.map((m) => m.id);
 
-export const byId = new Map<string, CanonAthlete>(ATHLETES.map((a) => [a.id, a]));
+export const byId = new Map<string, typeof ATHLETES[number]>(ATHLETES.map((a) => [a.id, a]));
 export const clubByName = new Map(CLUBS.map((c) => [c.name, c]));
 export const clubById = new Map(CLUBS.map((c) => [c.id, c]));
 export const pos = (id: string): string => { const a = byId.get(id)!; return a.flexOf ?? a.position ?? "?"; };
-const POOL: Record<Sport, string[]> = {
-  soccer: ATHLETES.filter((a) => a.sport === "soccer" && a.club).map((a) => a.id),
-  football: ATHLETES.filter((a) => a.sport === "football" && a.club).map((a) => a.id),
-};
+const POOL=perLeague(s=>ATHLETES.filter(a=>a.league===s&&a.club).map(a=>a.id))
 export const pool = (s: Sport) => POOL[s];
 export const positions = (s: Sport) => [...new Set(SLOTS[s].flatMap((x) => x.accepts))];
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -72,7 +67,7 @@ const REASONS = ["Ankle", "Hamstring", "Knock", "Illness", "Calf", "Shoulder"];
 export function outs(sport: Sport, seed: string, week: number): Map<string, Out> {
   const out = new Map<string, Out>();
   if (week < 1) return out;
-  for (const club of CLUBS.filter((c) => c.sport === sport)) {
+  for (const club of CLUBS.filter((c) => c.league === sport)) {
     const squad = POOL[sport].filter((id) => byId.get(id)!.club === club.name && !["GK", "QB"].includes(pos(id)));
     for (const start of [week - 1, week]) {
       if (start < 1) continue;
@@ -88,13 +83,13 @@ export function outs(sport: Sport, seed: string, week: number): Map<string, Out>
 }
 
 export function fixtures(sport: Sport, seed: string, week: number): Fixture[] {
-  const clubs = CLUBS.filter((c) => c.sport === sport), missing = outs(sport, seed, week);
+  const clubs = CLUBS.filter((c) => c.league === sport), missing = outs(sport, seed, week);
   const side = (i: number) => ({
     teamId: clubs[i].id,
     athletes: POOL[sport].filter((id) => byId.get(id)!.club === clubs[i].name && !missing.has(id))
       .map((id) => ({ id, position: pos(id), rating: byId.get(id)!.rating })),
   });
-  return rotate(week).map(([h, a]) => ({ id: `${sport}-${clubs[h].id}-${clubs[a].id}-w${week}`, sport, home: side(h), away: side(a) }));
+  return rotate(week).map(([h, a]) => ({ id: `${sport}-${clubs[h].id}-${clubs[a].id}-w${week}`, sport:leagues[sport].game, home: side(h), away: side(a) }));
 }
 
 /** Football seasons whose seed starts with this have their stat lines balanced. Earlier saves keep the results they had. */
@@ -127,9 +122,9 @@ export function weekResults(sport: Sport, seed: string, week: number) {
   let hit = cache.get(key);
   if (!hit) {
     const fx = fixtures(sport, seed, week), raw = fx.map((f) => simulate(`${seed}:w${week}`, f));
-    const results = sport === "football" && seed.startsWith(BOOKED) ? raw.map(balanceBook) : raw;
+    const results = leagues[sport].game === "football" && seed.startsWith(BOOKED) ? raw.map(balanceBook) : raw;
     hit = { fx, results, lines: new Map(results.flatMap((r) => [...r.home.athletes, ...r.away.athletes]).map((a) => [a.athleteId, a])) };
-    // Keep two complete seasons per sport. Evicted weeks replay from the seed.
+    // Keep four complete season equivalents across leagues. Evicted weeks replay from the seed.
     if (cache.size >= 4 * (PRESEASON + FINAL_WEEK)) cache.delete(cache.keys().next().value!);
     cache.set(key, hit);
   }
@@ -168,6 +163,10 @@ export function form(l: Pick<League, "sport" | "seed" | "history">): Map<string,
 export function breakdown(id: string, r: AthleteResult): { label: string; points: number }[] {
   const s = r.stats, rows: { label: string; points: number }[] = [], add = (label: string, points: number) => { if (points) rows.push({ label, points }); };
   const n = (v: number, one: string, many = one + "s") => `${v} ${v === 1 ? one : many}`;
+  if (byId.get(id)!.sport==="basketball"){
+    for(const key of Object.keys(HOOPS_POINTS) as Stat[]) add(n(s[key],key.slice(0,-1)),s[key]*HOOPS_POINTS[key])
+    return rows
+  }
   if (byId.get(id)!.sport === "football") {
     const names: Record<string, [string, string?]> = {
       passYds: ["passing yard"], passTD: ["passing touchdown"], interceptions: ["interception thrown", "interceptions thrown"], rushYds: ["rushing yard"], rushTD: ["rushing touchdown"],
@@ -238,6 +237,7 @@ export function onClock(l: League): ManagerId | null {
 }
 /** Why a pick is not allowed, or null. Also protects the supply every team still needs. */
 export function pickProblem(l: League, m: ManagerId, id: string): string | null {
+  if(!POOL[l.sport].includes(id)) return "Different league";
   if (rosterOwner(l, id)) return "Already drafted";
   const mine = [...l.rosters[m], id];
   if (["GK", "QB"].includes(pos(id)) && l.rosters[m].some((x) => pos(x) === pos(id))) return `You already have a ${pos(id)}`;
@@ -250,7 +250,7 @@ export function pickProblem(l: League, m: ManagerId, id: string): string | null 
   return null;
 }
 export function newLeague(sport: Sport, seed: string, teamName: string): League {
-  return { sport, seed: sport === "football" && !seed.startsWith(BOOKED) ? BOOKED + seed : seed, teamName: teamName.trim() || "Valkyrie XI", phase: "draft", picks: [], rosters: { me: [], siren: [], solaris: [], ember: [] }, lineup: SLOTS[sport].map(() => null), history: [], moves: [] };
+  return { sport, seed: leagues[sport].game === "football" && !seed.startsWith(BOOKED) ? BOOKED + seed : seed, teamName: teamName.trim() || leagues[sport].team, phase: "draft", picks: [], rosters: { me: [], siren: [], solaris: [], ember: [] }, lineup: SLOTS[sport].map(() => null), history: [], moves: [] };
 }
 export function autoPick(l: League, m: ManagerId): string {
   const f = form(l), left = freeAgents(l).filter((id) => !pickProblem(l, m, id)), rng = streamFor(l.seed, "draft", `pick${l.picks.length}`);
@@ -327,7 +327,8 @@ function swap(l: League, m: ManagerId, add: string, drop: string): League {
 const reseat = (l: League): League => (l.lineup.every((id) => id && l.rosters.me.includes(id)) ? l : { ...l, lineup: autoLineup(l, "me") });
 export function signProblem(l: League, add: string, drop: string): string | null {
   if (l.phase !== "season") return "The season is over";
-  if (rosterOwner(l, add)) return "She is on another team";
+  if (!POOL[l.sport].includes(add)) return "Different league";
+  if (rosterOwner(l, add)) return "Already on another team";
   return legalRoster(l.sport, l.rosters.me.map((x) => (x === drop ? add : x))) ? null : `You would be short of a ${pos(drop)}`;
 }
 export function sign(l: League, add: string, drop: string): League {
@@ -355,7 +356,7 @@ export function trade(l: League, give: string, get: string): League {
 export function validLeague(x: unknown): x is League {
   const l = x as League;
   try {
-    if (!["soccer", "football"].includes(l.sport) || typeof l.seed !== "string" || typeof l.teamName !== "string" || !["draft", "season", "done"].includes(l.phase)) return false;
+    if (!sports.includes(l.sport) || typeof l.seed !== "string" || typeof l.teamName !== "string" || !["draft", "season", "done"].includes(l.phase)) return false;
     const all = IDS.flatMap((m) => l.rosters[m]);
     return all.length === new Set(all).size && all.every((id) => POOL[l.sport].includes(id)) && l.picks.length <= TOTAL_PICKS && l.lineup.length === 5 && l.history.length <= FINAL_WEEK && Array.isArray(l.moves)
       && (l.phase === "draft" || IDS.every((m) => legalRoster(l.sport, l.rosters[m])));

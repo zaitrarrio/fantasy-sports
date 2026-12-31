@@ -34,7 +34,7 @@ export default function App() {
     setTab("Matchup");
     if (saves[s]) setSport(s);
     else {
-      setName(s === "soccer" ? "Valkyrie XI" : "Valkyrie Blitz");
+      setName(L.leagues[s].team);
       setStarting(s);
     }
   };
@@ -50,7 +50,7 @@ export default function App() {
         }}
       >
         <div className="between">
-          <h2>Women’s {L.SPORT_NAME[starting].toLowerCase()}</h2>
+          <h2>{L.title(starting)}</h2>
           <Close onClick={() => setStarting(null)} />
         </div>
         <p>
@@ -94,17 +94,18 @@ export default function App() {
           <button className="btn small alt" onClick={() => setRules(true)}>
             Scoring
           </button>
-          <div className="seg" role="group" aria-label="League">
-            {(["soccer", "football"] as const).map((s) => (
-              <button
-                key={s}
-                aria-pressed={s === sport}
-                onClick={() => s !== sport && enter(s)}
-              >
-                {L.SPORT_NAME[s]}
-              </button>
+          <select
+            className="league-select"
+            aria-label="League"
+            value={sport}
+            onChange={(e) => enter(e.target.value as L.Sport)}
+          >
+            {L.sports.map((s) => (
+              <option value={s} key={s}>
+                {L.title(s)}
+              </option>
             ))}
-          </div>
+          </select>
         </div>
       </div>
       <Suspense fallback={<main role="status">Loading league…</main>}>
@@ -157,7 +158,7 @@ export default function App() {
               <Close onClick={() => setRules(false)} />
             </div>
             <dl className="kv" style={{ margin: 0 }}>
-              {RULES[sport].map(([a, b]) => (
+              {RULES[L.leagues[sport].game].map(([a, b]) => (
                 <div key={a}>
                   <dt>{a}</dt>
                   <dd>{b}</dd>
@@ -170,7 +171,11 @@ export default function App() {
     </div>
   );
 }
-const RULES: Record<L.Sport, [string, string][]> = {
+const RULES: Record<(typeof L.leagues)[L.Sport]["game"], [string, string][]> = {
+  basketball: Object.entries(L.HOOPS_POINTS).map(([stat, value]) => [
+    stat[0].toUpperCase() + stat.slice(1, -1),
+    String(value),
+  ]),
   soccer: [
     ["60 minutes or more", "2"],
     ["Under 60 minutes", "1"],

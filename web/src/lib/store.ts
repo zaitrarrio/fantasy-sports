@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { validLeague, type League, type Sport } from "./league.ts";
+import { sports, validLeague, type League, type Sport } from "./league.ts";
 
 const KEY = "soccer-fantasy-leagues-v1";
 export type Saves = Partial<Record<Sport, League>>;
@@ -7,7 +7,7 @@ export type Saves = Partial<Record<Sport, League>>;
 function load(): Saves {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, unknown>, out: Saves = {};
-    for (const s of ["soccer", "football"] as const) { const l = raw[s]; if (validLeague(l) && l.sport === s) out[s] = l; }
+    for (const s of sports) { const l = raw[s]; if (validLeague(l) && l.sport === s) out[s] = l; }
     return out;
   } catch { return {}; }
 }

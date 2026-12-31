@@ -13,7 +13,7 @@ export interface Lineup {
 
 export interface Fixture {
   id: string;
-  sport: Extract<Sport, "football" | "soccer">;
+  sport: Sport;
   home: Lineup;
   away: Lineup;
 }
@@ -32,6 +32,7 @@ export interface TeamResult {
 }
 
 export interface FixtureResult {
+  plays?: import("./basketball.ts").Possession[];
   fixtureId: string;
   sport: Fixture["sport"];
   seed: string;

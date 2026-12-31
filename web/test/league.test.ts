@@ -1,6 +1,6 @@
 import test from "node:test"; import assert from "node:assert/strict";
 import * as L from "../src/lib/league.ts";
-const SPORTS: L.Sport[] = ["soccer", "football"];
+const SPORTS = L.sports;
 const drafted = (sport: L.Sport, seed: string) => { let l = L.newLeague(sport, seed, "Test"); while (L.onClock(l)) l = L.pick(l, L.autoPick(l, L.onClock(l)!)); return l; };
 const seeds = Array.from({ length: 25 }, (_, i) => `s${i}`);
 for (const sport of SPORTS) {

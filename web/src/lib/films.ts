@@ -1,18 +1,20 @@
 // Filmed cutaways: short clips of an athlete, generated from her own portrait (tools/film), that take over from the 3D view at the moment that matters.
+import approved from "./approved.json" with {type:"json"};
 import type { Highlight } from "./highlights.ts";
 import type { Scene, Seg } from "../watch/plays.ts";
 
-export type Act = "strike" | "celebrate" | "save" | "run" | "throw" | "hit";
+export type Act = "strike" | "celebrate" | "save" | "run" | "throw" | "hit" | "two" | "three";
 /** secs: length. know: when the outcome is clear, in seconds from the start. y: how far down the frame her profile crops, in percent. */
 export interface Film { secs: number; know: number; y: number }
 export const FILMS: Record<string, Partial<Record<Act, Film>>> = {
+  ...approved,
   okafor: { strike: { secs: 1.55, know: 1.4, y: 10 }, celebrate: { secs: 2.9, know: 0, y: 20 } },
   brenner: { save: { secs: 2.6, know: 0.9, y: 60 } },
   rose: { run: { secs: 3.9, know: 0, y: 8 } },
 };
 export const filmUrl = (id: string, act: Act) => `./films/${id}-${act}.mp4`;
 /** The film that shows an athlete best, for her profile. */
-export const bestFilm = (id: string): { src: string; y: number } | null => { const f = FILMS[id]; if (!f) return null; const act = (["celebrate", "run", "save", "hit", "throw", "strike"] as Act[]).find((a) => f[a])!; return { src: filmUrl(id, act), y: f[act]!.y }; };
+export const bestFilm = (id: string): { src: string; y: number } | null => { const f = FILMS[id]; if (!f) return null; const act = (["celebrate", "run", "two", "three", "save", "hit", "throw", "strike"] as Act[]).find((a) => f[a])!; return { src: filmUrl(id, act), y: f[act]!.y }; };
 
 /** Which films a moment calls for, in order. */
 export function filmsFor(h: Highlight): { src: string; film: Film; act: Act }[] {
